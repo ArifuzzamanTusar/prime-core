@@ -1,0 +1,41 @@
+import type { Metadata } from 'next';
+import ScrollReveal from '@/components/ScrollReveal';
+
+export const metadata: Metadata = {
+  title: 'Terms of Service',
+  description: 'Terms of service for PrimeCore Medical Billing LLC.',
+};
+
+export default function TermsPage() {
+  return (
+    <div className="bg-paper dark:bg-ink text-ink dark:text-paper min-h-screen py-16">
+      <div className="max-w-4xl mx-auto px-6">
+        <ScrollReveal blur={12}>
+          <h1 className="font-serif text-4xl font-semibold mb-4">Terms of Service</h1>
+          <p className="text-stone dark:text-stone/80 text-sm font-mono mb-8">Effective Date: August 2026</p>
+          
+          <div className="space-y-6 text-stone dark:text-stone/90 text-base leading-relaxed">
+            <p>
+              These Terms of Service govern your use of the PrimeCore Medical Billing LLC (&ldquo;PrimeCore&rdquo;) website and services.
+            </p>
+            
+            <h2 className="font-serif text-2xl font-semibold text-ink dark:text-paper pt-4">1. Revenue Cycle Management Services</h2>
+            <p>
+              Services provided by PrimeCore are governed by individual Master Service Agreements (MSA) and Business Associate Agreements (BAA) executed between PrimeCore and the participating medical practice or group.
+            </p>
+            
+            <h2 className="font-serif text-2xl font-semibold text-ink dark:text-paper pt-4">2. Intellectual Property</h2>
+            <p>
+              All content, logos, proprietary performance ledgers, and calculators on this site are the intellectual property of PrimeCore Medical Billing LLC.
+            </p>
+            
+            <h2 className="font-serif text-2xl font-semibold text-ink dark:text-paper pt-4">3. Disclaimer</h2>
+            <p>
+              Performance metrics and estimated revenue recovery calculations displayed on this website represent historical client benchmarks and interactive estimates. Individual practice recovery results depend on specialty documentation, payer mix, and historical claim quality.
+            </p>
+          </div>
+        </ScrollReveal>
+      </div>
+    </div>
+  );
+}
