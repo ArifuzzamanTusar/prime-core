@@ -15,4 +15,5 @@
 - [x] Configure Fraunces Google Font italic styles in `layout.tsx` and create `HeroHeadline.tsx` for stylized italic "collected." word.
 - [x] Complete project-wide SEO, Risk, and Accessibility audit & create `.ai/SEO_CHECKLIST.md`.
 - [x] Add Skip to Main Content link and boost contrast for WCAG 2.1 AA compliance.
+- [x] Enable initial page load entrance animations (`initial={true}`) in `PageTransition.tsx` so direct URL visits animate on mount.
 - [x] Verify zero TypeScript errors via `npm run build`.
