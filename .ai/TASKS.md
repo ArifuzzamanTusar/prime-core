@@ -13,4 +13,6 @@
 - [x] Implement theme switcher in header (`ThemeToggle.tsx`).
 - [x] Implement mobile navigation drawer fall animation.
 - [x] Configure Fraunces Google Font italic styles in `layout.tsx` and create `HeroHeadline.tsx` for stylized italic "collected." word.
+- [x] Complete project-wide SEO, Risk, and Accessibility audit & create `.ai/SEO_CHECKLIST.md`.
+- [x] Add Skip to Main Content link and boost contrast for WCAG 2.1 AA compliance.
 - [x] Verify zero TypeScript errors via `npm run build`.

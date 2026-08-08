@@ -28,7 +28,10 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#0A0A0A',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
+    { media: '(prefers-color-scheme: dark)', color: '#0A0A0A' },
+  ],
   width: 'device-width',
   initialScale: 1,
 };
@@ -108,7 +111,15 @@ export default function RootLayout({
       <head>
         <JsonLd />
       </head>
-      <body className="bg-paper text-ink dark:bg-paper dark:text-ink font-sans antialiased min-h-screen flex flex-col selection:bg-gold selection:text-ink transition-colors duration-200">
+      <body className="bg-paper text-ink dark:bg-ink dark:text-paper font-sans antialiased min-h-screen flex flex-col selection:bg-gold selection:text-ink transition-colors duration-200">
+        {/* Accessibility Skip Link */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-50 px-4 py-2 bg-gold text-ink font-bold text-xs rounded-sm shadow-xl focus:outline-none focus:ring-2 focus:ring-ink"
+        >
+          Skip to main content
+        </a>
+
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -116,7 +127,7 @@ export default function RootLayout({
           disableTransitionOnChange={false}
         >
           <Header />
-          <main className="flex-grow pt-20">
+          <main id="main-content" className="flex-grow pt-20">
             <PageTransition>{children}</PageTransition>
           </main>
           <Footer />
