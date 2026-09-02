@@ -20,6 +20,7 @@ import {
   Phone,
   HelpCircle,
 } from 'lucide-react';
+import { siteConfig } from '@/config';
 
 export default function HomePage() {
   const trustHighlights = [
@@ -483,20 +484,22 @@ export default function HomePage() {
               <div className="mt-10 space-y-5 font-mono text-sm text-white/70">
                 <div className="flex items-center gap-3">
                   <MapPin className="w-4 h-4 text-goldlight shrink-0" />
-                  <span>100 Park Avenue, 16th Floor, New York, NY 10017</span>
+                  <span>{siteConfig.contact.address.formatted}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="w-4 h-4 text-goldlight shrink-0" />
-                  <a href="mailto:hello@primecorebilling.com" className="hover:text-goldlight underline">
-                    hello@primecorebilling.com
+                  <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-goldlight underline">
+                    {siteConfig.contact.email}
                   </a>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-goldlight shrink-0" />
-                  <a href="tel:+12125550199" className="hover:text-goldlight underline">
-                    (212) 555-0199
-                  </a>
-                </div>
+                {siteConfig.contact.phone.enabled && (
+                  <div className="flex items-center gap-3">
+                    <Phone className="w-4 h-4 text-goldlight shrink-0" />
+                    <a href={`tel:${siteConfig.contact.phone.value}`} className="hover:text-goldlight underline">
+                      {siteConfig.contact.phone.display}
+                    </a>
+                  </div>
+                )}
               </div>
 
               <div className="mt-12 p-6 bg-white/[0.03] border border-white/10 rounded-md max-w-md">
@@ -504,7 +507,7 @@ export default function HomePage() {
                   Guaranteed Privacy &amp; Security
                 </p>
                 <p className="text-xs text-white/50 leading-relaxed">
-                  All claims sampling and practice data shared with PrimeCore is protected under executed Business Associate Agreements (BAA) and 256-bit encrypted data standards.
+                  All claims sampling and practice data shared with {siteConfig.shortName} is protected under executed Business Associate Agreements (BAA) and 256-bit encrypted data standards.
                 </p>
               </div>
             </div>

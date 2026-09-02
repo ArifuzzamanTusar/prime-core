@@ -5,13 +5,14 @@ import Testimonials from '@/components/Testimonials';
 import ScrollReveal from '@/components/ScrollReveal';
 import TextAnimate from '@/components/TextAnimate';
 import { CheckCircle } from 'lucide-react';
+import { siteConfig } from '@/config';
 
 export const metadata: Metadata = {
   title: 'Performance Results & Trailing 90-Day Ledger',
   description:
-    'Review PrimeCore Medical Billing proven track record: 96.8% clean claim rate, 28 average days in A/R, and 98.2% net collection rate across New York medical practices.',
+    `Review ${siteConfig.name} proven track record: ${siteConfig.metrics.cleanClaimRatePrecise} clean claim rate, ${siteConfig.metrics.daysInArFormatted} in A/R, and transparent collections growth.`,
   alternates: {
-    canonical: 'https://www.primecorebilling.com/results',
+    canonical: `${siteConfig.url}/results`,
   },
 };
 

@@ -1,11 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle, Loader2, Calendar, ShieldCheck } from 'lucide-react';
+import { CheckCircle, Loader2, Calendar, ShieldCheck, AlertCircle } from 'lucide-react';
+import { siteConfig } from '@/config';
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     fname: '',
     lname: '',
@@ -13,16 +15,58 @@ export default function ContactForm() {
     email: '',
     specialty: '',
     billingVolume: '$50k - $100k/mo',
+    botcheck: '',
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate API submission
-    setTimeout(() => {
+    setErrorMessage(null);
+
+    // If honeypot is filled, silent discard to thwart bots
+    if (formData.botcheck) {
       setLoading(false);
       setSubmitted(true);
-    }, 1000);
+      return;
+    }
+
+    try {
+      const response = await fetch(siteConfig.forms.endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: siteConfig.forms.web3formsAccessKey,
+          subject: `New Revenue Analysis Request: ${formData.practice || formData.fname}`,
+          from_name: `${siteConfig.name} Website`,
+          name: `${formData.fname} ${formData.lname}`.trim(),
+          first_name: formData.fname,
+          last_name: formData.lname,
+          email: formData.email,
+          practice_name: formData.practice,
+          medical_specialty: formData.specialty || 'Not specified',
+          estimated_monthly_billing: formData.billingVolume,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setSubmitted(true);
+      } else {
+        setErrorMessage(
+          result.message || 'Something went wrong submitting your request. Please try again or email us directly.'
+        );
+      }
+    } catch {
+      setErrorMessage(
+        'Unable to connect to the server. Please check your internet connection or email us at ' + siteConfig.contact.email
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleChange = (
@@ -41,7 +85,7 @@ export default function ContactForm() {
           Analysis Request Received
         </h3>
         <p className="text-stone dark:text-white/70 text-sm leading-relaxed max-w-sm mx-auto mb-6">
-          Thank you, <strong className="text-ink dark:text-white">{formData.fname || 'Doctor'}</strong>. A senior PrimeCore revenue analyst will examine your specialty details and reach out within 24 business hours.
+          Thank you, <strong className="text-ink dark:text-white">{formData.fname || 'Doctor'}</strong>. A senior {siteConfig.shortName} revenue analyst will examine your specialty details and reach out within 24 business hours.
         </p>
         <div className="p-4 bg-cream dark:bg-ink/80 border hairline dark:border-white/10 rounded text-left text-xs font-mono text-stone dark:text-white/70 mb-6">
           <p className="text-golddark dark:text-goldlight font-semibold mb-1">What happens next?</p>
@@ -66,6 +110,24 @@ export default function ContactForm() {
       onSubmit={handleSubmit}
       className="bg-paper dark:bg-white/[0.03] border hairline dark:border-white/10 rounded-md p-8 sm:p-10 shadow-xl"
     >
+      {/* Honeypot field for spam prevention */}
+      <input
+        type="checkbox"
+        id="botcheck"
+        name="botcheck"
+        className="hidden"
+        style={{ display: 'none' }}
+        checked={!!formData.botcheck}
+        onChange={(e) => setFormData({ ...formData, botcheck: e.target.checked ? 'bot' : '' })}
+      />
+
+      {errorMessage && (
+        <div className="mb-6 p-4 rounded bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs flex items-start gap-3">
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <span>{errorMessage}</span>
+        </div>
+      )}
+
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
           <label

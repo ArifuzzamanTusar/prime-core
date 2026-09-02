@@ -3,13 +3,14 @@ import Link from 'next/link';
 import ScrollReveal from '@/components/ScrollReveal';
 import TextAnimate from '@/components/TextAnimate';
 import { MapPin, ArrowRight } from 'lucide-react';
+import { siteConfig } from '@/config';
 
 export const metadata: Metadata = {
   title: 'About Us & Medical Billing Approach',
   description:
-    'Learn about PrimeCore Medical Billing, our New York headquarters, team of AAPC certified coders, strict HIPAA compliance posture, and commitment to practice cash flow.',
+    `Learn about ${siteConfig.name}, our ${siteConfig.company.headquarters} headquarters, team of AAPC certified coders, strict HIPAA compliance posture, and commitment to practice cash flow.`,
   alternates: {
-    canonical: 'https://www.primecorebilling.com/about',
+    canonical: `${siteConfig.url}/about`,
   },
 };
 
@@ -50,7 +51,7 @@ export default function AboutPage() {
               className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-white"
             />
             <p className="mt-4 text-white/70 text-lg max-w-2xl leading-relaxed">
-              Founded in New York, PrimeCore was built to replace opaque, distant billing vendors with a transparent, accountable revenue partner.
+              Founded in New York, {siteConfig.shortName} was built to replace opaque, distant billing vendors with a transparent, accountable revenue partner.
             </p>
           </ScrollReveal>
         </div>
@@ -68,7 +69,7 @@ export default function AboutPage() {
                 We treat your practice&apos;s revenue as our own responsibility
               </h2>
               <p className="text-stone dark:text-stone/90 leading-relaxed mb-4">
-                Traditional billing companies earn a fee for clearinghouse submissions, regardless of whether claims are collected or written off. At PrimeCore, our entire workflow is engineered around net collections realized in your bank account.
+                Traditional billing companies earn a fee for clearinghouse submissions, regardless of whether claims are collected or written off. At {siteConfig.shortName}, our entire workflow is engineered around net collections realized in your bank account.
               </p>
               <p className="text-stone dark:text-stone/90 leading-relaxed">
                 Every denial is treated as an urgent task, triaged by AAPC certified coders, and aggressively appealed until full reimbursement is captured according to your contracted fee schedule.
@@ -80,11 +81,11 @@ export default function AboutPage() {
             <div className="bg-cream dark:bg-white/[0.04] p-8 rounded-md border hairline shadow-sm">
               <h3 className="font-serif text-xl font-semibold text-ink dark:text-paper mb-6 flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-golddark dark:text-goldlight" />
-                <span>New York Headquarters</span>
+                <span>{siteConfig.company.headquarters} Headquarters</span>
               </h3>
               <div className="space-y-4 font-mono text-sm text-stone dark:text-stone/90">
                 <p className="text-ink dark:text-paper font-semibold">
-                  100 Park Avenue, 16th Floor, New York, NY 10017
+                  {siteConfig.contact.address.formatted}
                 </p>
                 <p>
                   Specialties Served: Orthopedics, Cardiology, Neurology, Pain Management, Internal Medicine, Surgery, Dermatology

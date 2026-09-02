@@ -3,13 +3,14 @@ import ContactForm from '@/components/ContactForm';
 import ScrollReveal from '@/components/ScrollReveal';
 import TextAnimate from '@/components/TextAnimate';
 import { MapPin, Mail, Phone, Clock, ShieldCheck } from 'lucide-react';
+import { siteConfig } from '@/config';
 
 export const metadata: Metadata = {
   title: 'Contact Us & Free Revenue Analysis',
   description:
-    'Request a free 90-day claims analysis from senior PrimeCore medical billing auditors. Discover uncollected practice revenue with zero obligation.',
+    `Request a free 90-day claims analysis from senior ${siteConfig.name} auditors. Discover uncollected practice revenue with zero obligation.`,
   alternates: {
-    canonical: 'https://www.primecorebilling.com/contact',
+    canonical: `${siteConfig.url}/contact`,
   },
 };
 
@@ -50,33 +51,35 @@ export default function ContactPage() {
               <div className="flex items-start gap-4">
                 <MapPin className="w-5 h-5 text-golddark dark:text-goldlight shrink-0 mt-1" />
                 <div>
-                  <strong className="text-ink dark:text-paper block font-sans">New York Office</strong>
-                  100 Park Avenue, 16th Floor, New York, NY 10017
+                  <strong className="text-ink dark:text-paper block font-sans">{siteConfig.company.headquarters} Office</strong>
+                  {siteConfig.contact.address.formatted}
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <Mail className="w-5 h-5 text-golddark dark:text-goldlight shrink-0 mt-1" />
                 <div>
                   <strong className="text-ink dark:text-paper block font-sans">Email Inquiry</strong>
-                  <a href="mailto:hello@primecorebilling.com" className="hover:text-golddark dark:hover:text-goldlight underline">
-                    hello@primecorebilling.com
+                  <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-golddark dark:hover:text-goldlight underline">
+                    {siteConfig.contact.email}
                   </a>
                 </div>
               </div>
-              <div className="flex items-start gap-4">
-                <Phone className="w-5 h-5 text-golddark dark:text-goldlight shrink-0 mt-1" />
-                <div>
-                  <strong className="text-ink dark:text-paper block font-sans">Phone Support</strong>
-                  <a href="tel:+12125550199" className="hover:text-golddark dark:hover:text-goldlight underline">
-                    (212) 555-0199
-                  </a>
+              {siteConfig.contact.phone.enabled && (
+                <div className="flex items-start gap-4">
+                  <Phone className="w-5 h-5 text-golddark dark:text-goldlight shrink-0 mt-1" />
+                  <div>
+                    <strong className="text-ink dark:text-paper block font-sans">Phone Support</strong>
+                    <a href={`tel:${siteConfig.contact.phone.value}`} className="hover:text-golddark dark:hover:text-goldlight underline">
+                      {siteConfig.contact.phone.display}
+                    </a>
+                  </div>
                 </div>
-              </div>
+              )}
               <div className="flex items-start gap-4">
                 <Clock className="w-5 h-5 text-golddark dark:text-goldlight shrink-0 mt-1" />
                 <div>
                   <strong className="text-ink dark:text-paper block font-sans">Business Hours</strong>
-                  Monday &ndash; Friday: 8:00 AM &ndash; 6:00 PM EST
+                  {siteConfig.contact.hours.display}
                 </div>
               </div>
             </div>

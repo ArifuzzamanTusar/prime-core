@@ -1,29 +1,32 @@
+import { siteConfig } from '@/config';
+
 export default function JsonLd() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    name: 'PrimeCore Medical Billing',
-    alternateName: 'PrimeCore Revenue Cycle Management',
-    url: 'https://www.primecorebilling.com',
-    logo: 'https://www.primecorebilling.com/icon.png',
-    description:
-      'PrimeCore Medical Billing is a premier New York-based revenue cycle management partner delivering 95%+ clean claim rates, 28 average days in A/R, and transparent collections growth for medical practices.',
+    name: siteConfig.name,
+    alternateName: `${siteConfig.shortName} ${siteConfig.tagline}`,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/icon.png`,
+    description: siteConfig.description,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '100 Park Avenue, 16th Floor',
-      addressLocality: 'New York',
-      addressRegion: 'NY',
-      postalCode: '10017',
-      addressCountry: 'US',
+      streetAddress: siteConfig.contact.address.street,
+      addressLocality: siteConfig.contact.address.city,
+      addressRegion: siteConfig.contact.address.state,
+      postalCode: siteConfig.contact.address.postalCode,
+      addressCountry: siteConfig.contact.address.country,
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: '40.7506',
-      longitude: '-73.9786',
+      latitude: siteConfig.contact.geo.latitude,
+      longitude: siteConfig.contact.geo.longitude,
     },
-    telephone: '+1-212-555-0199',
-    email: 'hello@primecorebilling.com',
-    priceRange: '$$$',
+    ...(siteConfig.contact.phone.enabled
+      ? { telephone: siteConfig.contact.phone.formatted }
+      : {}),
+    email: siteConfig.contact.email,
+    priceRange: siteConfig.company.priceRange,
     areaServed: [
       {
         '@type': 'State',
@@ -46,49 +49,19 @@ export default function JsonLd() {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Revenue Cycle Management Services',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Charge Entry & Certified Medical Coding',
-            description:
-              'AAPC-certified coders converting documentation into compliant, accurate claims.',
-          },
+      itemListElement: siteConfig.seo.serviceCatalog.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: service.name,
+          description: service.description,
         },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Claims Submission & Scrubbing',
-            description:
-              'Daily claim validation achieving 96.8% first-pass clean claim acceptance.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Denial Management & Appeals',
-            description:
-              'Root-cause analysis and aggressive appeal tracking on all denied claims.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Payment Posting & Reconciliation',
-            description:
-              'Automated ERA/EOB posting and daily financial balancing.',
-          },
-        },
-      ],
+      })),
     },
     aggregateRating: {
       '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '48',
+      ratingValue: siteConfig.company.rating.value,
+      reviewCount: siteConfig.company.rating.reviewCount,
     },
   };
 
@@ -99,3 +72,4 @@ export default function JsonLd() {
     />
   );
 }
+

@@ -27,6 +27,8 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: 'swap',
 });
 
+import { siteConfig } from '@/config';
+
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
@@ -37,26 +39,16 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.primecorebilling.com'),
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: 'PrimeCore Medical Billing — Revenue Cycle Management Partner',
-    template: '%s | PrimeCore Medical Billing',
+    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    template: `%s | ${siteConfig.name}`,
   },
-  description:
-    'PrimeCore Medical Billing is a New York-based revenue cycle management partner delivering 95%+ clean claim rates, 28 average days in A/R, and transparent, measurable collections growth.',
-  keywords: [
-    'Medical Billing New York',
-    'Revenue Cycle Management NY',
-    'Medical Coding AAPC',
-    'Denial Management Medical Billing',
-    'Physician Practice Billing',
-    'RCM Partner New York',
-    'Clean Claim Rate',
-    'Medical Billing Services NYC',
-  ],
-  authors: [{ name: 'PrimeCore Medical Billing' }],
-  creator: 'PrimeCore Medical Billing',
-  publisher: 'PrimeCore Medical Billing LLC',
+  description: siteConfig.description,
+  keywords: [...siteConfig.seo.keywords],
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
+  publisher: siteConfig.legalName,
   robots: {
     index: true,
     follow: true,
@@ -70,30 +62,28 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: 'https://www.primecorebilling.com',
-    siteName: 'PrimeCore Medical Billing',
-    title: 'PrimeCore Medical Billing — Revenue Cycle Management',
-    description:
-      'New York-based revenue cycle management partner delivering 95%+ clean claim rates and transparent, measurable collections growth.',
+    locale: siteConfig.locale,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    description: siteConfig.shortDescription,
     images: [
       {
-        url: '/og-image.png',
+        url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: 'PrimeCore Medical Billing Ledger & Performance',
+        alt: `${siteConfig.name} Ledger & Performance`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PrimeCore Medical Billing — Revenue Cycle Management',
-    description:
-      'Certified coders, transparent reporting, and a 95%+ clean claim rate for medical practices.',
-    images: ['/og-image.png'],
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    description: `Certified coders, transparent reporting, and a ${siteConfig.metrics.cleanClaimRate} clean claim rate for medical practices.`,
+    images: [siteConfig.ogImage],
   },
   alternates: {
-    canonical: 'https://www.primecorebilling.com',
+    canonical: siteConfig.url,
   },
 };
 

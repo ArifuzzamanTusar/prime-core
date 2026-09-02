@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import ScrollReveal from '@/components/ScrollReveal';
+import { siteConfig } from '@/config';
 
 export const metadata: Metadata = {
   title: 'HIPAA Compliance Notice',
-  description: 'HIPAA compliance standards and security posture at PrimeCore Medical Billing.',
+  description: `HIPAA compliance standards and security posture at ${siteConfig.name}.`,
+  alternates: {
+    canonical: `${siteConfig.url}/hipaa`,
+  },
 };
 
 export default function HIPAACompliancePage() {
@@ -16,12 +20,12 @@ export default function HIPAACompliancePage() {
           
           <div className="space-y-6 text-stone dark:text-stone/90 text-base leading-relaxed">
             <p>
-              At PrimeCore Medical Billing, HIPAA compliance is fundamental to every aspect of our technology infrastructure and operational workflows.
+              At {siteConfig.name}, HIPAA compliance is fundamental to every aspect of our technology infrastructure and operational workflows.
             </p>
             
             <h2 className="font-serif text-2xl font-semibold text-ink dark:text-paper pt-4">Business Associate Agreements (BAA)</h2>
             <p>
-              Before receiving or accessing any Protected Health Information (PHI), PrimeCore executes a comprehensive Business Associate Agreement (BAA) with your medical practice defining strict data handling protocols.
+              Before receiving or accessing any Protected Health Information (PHI), {siteConfig.shortName} executes a comprehensive Business Associate Agreement (BAA) with your medical practice defining strict data handling protocols.
             </p>
             
             <h2 className="font-serif text-2xl font-semibold text-ink dark:text-paper pt-4">Technical Safeguards</h2>

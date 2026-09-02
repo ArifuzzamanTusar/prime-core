@@ -1,11 +1,11 @@
 import { MetadataRoute } from 'next';
+import { siteConfig } from '@/config';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'PrimeCore Medical Billing',
-    short_name: 'PrimeCore',
-    description:
-      'New York revenue cycle management partner delivering 95%+ clean claim rates and transparent collections growth.',
+    name: siteConfig.name,
+    short_name: siteConfig.shortName,
+    description: siteConfig.shortDescription,
     start_url: '/',
     display: 'standalone',
     background_color: '#FAF9F6',

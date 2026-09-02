@@ -12,12 +12,14 @@ import {
   ArrowRight,
 } from 'lucide-react';
 
+import { siteConfig } from '@/config';
+
 export const metadata: Metadata = {
   title: 'Full-Service Revenue Cycle Management Services',
   description:
-    'Explore PrimeCore Medical Billing services including AAPC certified coding, claims scrubbing, denial management, ERA payment posting, patient billing, and financial analytics.',
+    `Explore ${siteConfig.name} services including AAPC certified coding, claims scrubbing, denial management, ERA payment posting, patient billing, and financial analytics.`,
   alternates: {
-    canonical: 'https://www.primecorebilling.com/services',
+    canonical: `${siteConfig.url}/services`,
   },
 };
 

@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import ScrollReveal from '@/components/ScrollReveal';
+import { siteConfig } from '@/config';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'Privacy policy for PrimeCore Medical Billing LLC.',
+  description: `Privacy policy for ${siteConfig.legalName}.`,
+  alternates: {
+    canonical: `${siteConfig.url}/privacy`,
+  },
 };
 
 export default function PrivacyPage() {
@@ -16,7 +20,7 @@ export default function PrivacyPage() {
           
           <div className="space-y-6 text-stone dark:text-stone/90 text-base leading-relaxed">
             <p>
-              PrimeCore Medical Billing LLC (&ldquo;PrimeCore&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) respects your privacy and is committed to protecting the personal and medical practice information you share with us.
+              {siteConfig.legalName} (&ldquo;{siteConfig.shortName}&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) respects your privacy and is committed to protecting the personal and medical practice information you share with us.
             </p>
             
             <h2 className="font-serif text-2xl font-semibold text-ink dark:text-paper pt-4">1. Information We Collect</h2>
@@ -36,7 +40,7 @@ export default function PrivacyPage() {
             
             <h2 className="font-serif text-2xl font-semibold text-ink dark:text-paper pt-4">4. Contact Information</h2>
             <p>
-              If you have questions regarding this Privacy Policy, please contact us at privacy@primecorebilling.com or at 100 Park Avenue, 16th Floor, New York, NY 10017.
+              If you have questions regarding this Privacy Policy, please contact us at {siteConfig.contact.privacyEmail} or at {siteConfig.contact.address.formatted}.
             </p>
           </div>
         </ScrollReveal>

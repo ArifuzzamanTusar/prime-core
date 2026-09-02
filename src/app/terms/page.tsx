@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import ScrollReveal from '@/components/ScrollReveal';
+import { siteConfig } from '@/config';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'Terms of service for PrimeCore Medical Billing LLC.',
+  description: `Terms of service for ${siteConfig.legalName}.`,
+  alternates: {
+    canonical: `${siteConfig.url}/terms`,
+  },
 };
 
 export default function TermsPage() {
@@ -16,17 +20,17 @@ export default function TermsPage() {
           
           <div className="space-y-6 text-stone dark:text-stone/90 text-base leading-relaxed">
             <p>
-              These Terms of Service govern your use of the PrimeCore Medical Billing LLC (&ldquo;PrimeCore&rdquo;) website and services.
+              These Terms of Service govern your use of the {siteConfig.legalName} (&ldquo;{siteConfig.shortName}&rdquo;) website and services.
             </p>
             
             <h2 className="font-serif text-2xl font-semibold text-ink dark:text-paper pt-4">1. Revenue Cycle Management Services</h2>
             <p>
-              Services provided by PrimeCore are governed by individual Master Service Agreements (MSA) and Business Associate Agreements (BAA) executed between PrimeCore and the participating medical practice or group.
+              Services provided by {siteConfig.shortName} are governed by individual Master Service Agreements (MSA) and Business Associate Agreements (BAA) executed between {siteConfig.shortName} and the participating medical practice or group.
             </p>
             
             <h2 className="font-serif text-2xl font-semibold text-ink dark:text-paper pt-4">2. Intellectual Property</h2>
             <p>
-              All content, logos, proprietary performance ledgers, and calculators on this site are the intellectual property of PrimeCore Medical Billing LLC.
+              All content, logos, proprietary performance ledgers, and calculators on this site are the intellectual property of {siteConfig.legalName}.
             </p>
             
             <h2 className="font-serif text-2xl font-semibold text-ink dark:text-paper pt-4">3. Disclaimer</h2>
