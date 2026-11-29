@@ -4,15 +4,16 @@ import ScrollReveal from '@/components/ScrollReveal';
 import TextAnimate from '@/components/TextAnimate';
 import { MapPin, ArrowRight } from 'lucide-react';
 import { siteConfig } from '@/config';
+import { withPageOg } from '@/lib/og/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOg('about', {
   title: 'About Us & Medical Billing Approach',
   description:
     `Learn about ${siteConfig.name}, our ${siteConfig.company.headquarters} headquarters, team of AAPC certified coders, strict HIPAA compliance posture, and commitment to practice cash flow.`,
   alternates: {
     canonical: `${siteConfig.url}/about`,
   },
-};
+});
 
 export default function AboutPage() {
   const values = [

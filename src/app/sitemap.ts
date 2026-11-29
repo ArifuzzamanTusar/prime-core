@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { getArticles } from '@/content/articles';
 import { siteConfig } from '@/config';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -54,5 +55,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.3,
     },
+    {
+      url: `${baseUrl}/blog`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    ...getArticles().map((article) => ({
+      url: `${baseUrl}/blog/${article.slug}`,
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.5,
+    })),
   ];
 }

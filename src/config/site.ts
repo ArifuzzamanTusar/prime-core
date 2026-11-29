@@ -19,7 +19,7 @@ export const siteConfig = {
     'A New York–based revenue cycle management partner built on certified coding, transparent reporting, and measurable collections growth. Expanding nationally.',
   url: 'https://www.primecoremb.com',
   domain: 'www.primecoremb.com',
-  ogImage: '/og-image.png',
+  ogImage: '/PrimeCore_Revenue_Growth_Banner.png',
   locale: 'en_US',
 
   // Contact details

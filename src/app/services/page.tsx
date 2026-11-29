@@ -13,15 +13,16 @@ import {
 } from 'lucide-react';
 
 import { siteConfig } from '@/config';
+import { withPageOg } from '@/lib/og/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOg('services', {
   title: 'Full-Service Revenue Cycle Management Services',
   description:
     `Explore ${siteConfig.name} services including AAPC certified coding, claims scrubbing, denial management, ERA payment posting, patient billing, and financial analytics.`,
   alternates: {
     canonical: `${siteConfig.url}/services`,
   },
-};
+});
 
 export default function ServicesPage() {
   const detailedServices = [

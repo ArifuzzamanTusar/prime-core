@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import ScrollReveal from '@/components/ScrollReveal';
 import { siteConfig } from '@/config';
+import { withPageOg } from '@/lib/og/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOg('hipaa', {
   title: 'HIPAA Compliance Notice',
   description: `HIPAA compliance standards and security posture at ${siteConfig.name}.`,
   alternates: {
     canonical: `${siteConfig.url}/hipaa`,
   },
-};
+});
 
 export default function HIPAACompliancePage() {
   return (

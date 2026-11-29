@@ -6,43 +6,20 @@ import ScrollReveal from '@/components/ScrollReveal';
 import TextAnimate from '@/components/TextAnimate';
 import { CheckCircle } from 'lucide-react';
 import { siteConfig } from '@/config';
+import { resultsComparison } from '@/content/results';
+import { withPageOg } from '@/lib/og/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOg('results', {
   title: 'Performance Results & Trailing 90-Day Ledger',
   description:
     `Review ${siteConfig.name} proven track record: ${siteConfig.metrics.cleanClaimRatePrecise} clean claim rate, ${siteConfig.metrics.daysInArFormatted} in A/R, and transparent collections growth.`,
   alternates: {
     canonical: `${siteConfig.url}/results`,
   },
-};
+});
 
 export default function ResultsPage() {
-  const comparisonData = [
-    {
-      metric: 'First-Pass Clean Claim Rate',
-      industry: '75% - 85%',
-      primecore: '96.8%',
-      benefit: 'Claims paid on first submission without clearinghouse rejections',
-    },
-    {
-      metric: 'Average Days in A/R',
-      industry: '45 - 55 Days',
-      primecore: '28 Days',
-      benefit: 'Nearly double the cash flow speed to practice accounts',
-    },
-    {
-      metric: 'Net Collection Rate',
-      industry: '86% - 91%',
-      primecore: '98.2%',
-      benefit: 'Maximizes realization of contracted payer fee schedules',
-    },
-    {
-      metric: 'Denial Appeal Resolution Rate',
-      industry: '< 40%',
-      primecore: '89.4%',
-      benefit: 'Relentless appeal tracking turns rejections into revenue',
-    },
-  ];
+  const comparisonData = resultsComparison;
 
   return (
     <div className="bg-paper dark:bg-ink text-ink dark:text-paper min-h-screen">

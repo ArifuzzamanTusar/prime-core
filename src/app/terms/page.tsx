@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import ScrollReveal from '@/components/ScrollReveal';
 import { siteConfig } from '@/config';
+import { withPageOg } from '@/lib/og/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOg('terms', {
   title: 'Terms of Service',
   description: `Terms of service for ${siteConfig.legalName}.`,
   alternates: {
     canonical: `${siteConfig.url}/terms`,
   },
-};
+});
 
 export default function TermsPage() {
   return (

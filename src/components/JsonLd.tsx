@@ -7,7 +7,7 @@ export default function JsonLd() {
     name: siteConfig.name,
     alternateName: `${siteConfig.shortName} ${siteConfig.tagline}`,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/icon.png`,
+    logo: `${siteConfig.url}/favicon/android-chrome-512x512.png`,
     description: siteConfig.description,
     address: {
       '@type': 'PostalAddress',

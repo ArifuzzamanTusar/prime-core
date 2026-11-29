@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import ScrollReveal from '@/components/ScrollReveal';
 import { siteConfig } from '@/config';
+import { withPageOg } from '@/lib/og/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOg('privacy', {
   title: 'Privacy Policy',
   description: `Privacy policy for ${siteConfig.legalName}.`,
   alternates: {
     canonical: `${siteConfig.url}/privacy`,
   },
-};
+});
 
 export default function PrivacyPage() {
   return (

@@ -4,15 +4,16 @@ import ScrollReveal from '@/components/ScrollReveal';
 import TextAnimate from '@/components/TextAnimate';
 import { MapPin, Mail, Phone, Clock, ShieldCheck } from 'lucide-react';
 import { siteConfig } from '@/config';
+import { withPageOg } from '@/lib/og/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOg('contact', {
   title: 'Contact Us & Free Revenue Analysis',
   description:
     `Request a free 90-day claims analysis from senior ${siteConfig.name} auditors. Discover uncollected practice revenue with zero obligation.`,
   alternates: {
     canonical: `${siteConfig.url}/contact`,
   },
-};
+});
 
 export default function ContactPage() {
   return (

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import LiveLedger from '@/components/LiveLedger';
 import ContactForm from '@/components/ContactForm';
@@ -21,6 +22,31 @@ import {
   HelpCircle,
 } from 'lucide-react';
 import { siteConfig } from '@/config';
+
+const homepageOgImage = {
+  url: siteConfig.ogImage,
+  width: 1734,
+  height: 907,
+  alt: "PrimeCore. Every dollar you've earned, collected.",
+};
+
+export const metadata: Metadata = {
+  openGraph: {
+    type: 'website',
+    locale: siteConfig.locale,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    description: siteConfig.shortDescription,
+    images: [homepageOgImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    description: `Certified coders, transparent reporting, and a ${siteConfig.metrics.cleanClaimRate} clean claim rate for medical practices.`,
+    images: [homepageOgImage.url],
+  },
+};
 
 export default function HomePage() {
   const trustHighlights = [
