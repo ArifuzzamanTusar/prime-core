@@ -41,7 +41,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    default: 'Medical Billing in New York | PrimeCore Medical Billing',
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -65,13 +65,13 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: 'Medical Billing in New York | PrimeCore Medical Billing',
     description: siteConfig.shortDescription,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
-    description: `Certified coders, transparent reporting, and a ${siteConfig.metrics.cleanClaimRate} clean claim rate for medical practices.`,
+    title: 'Medical Billing in New York | PrimeCore Medical Billing',
+    description: siteConfig.shortDescription,
   },
   alternates: {
     canonical: siteConfig.url,
@@ -98,6 +98,7 @@ export default function RootLayout({
       className={`${fraunces.variable} ${inter.variable} ${ibmPlexMono.variable} scroll-smooth`}
     >
       <head>
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM information" />
         <JsonLd />
       </head>
       <body className="bg-paper text-ink dark:bg-ink dark:text-paper font-sans antialiased min-h-screen flex flex-col selection:bg-gold selection:text-ink transition-colors duration-200">

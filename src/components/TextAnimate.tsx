@@ -47,7 +47,8 @@ export default function TextAnimate({
     <Wrapper className={className}>
       <motion.span
         variants={containerVariants}
-        initial="hidden"
+        initial={false}
+        animate="visible"
         whileInView="visible"
         viewport={{ once: true }}
         className="inline-block"
@@ -55,6 +56,7 @@ export default function TextAnimate({
         {words.map((word, index) => (
           <motion.span
             key={index}
+            initial={false}
             variants={childVariants}
             className="inline-block mr-[0.25em] whitespace-nowrap"
           >

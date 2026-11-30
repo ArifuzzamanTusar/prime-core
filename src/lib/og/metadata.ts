@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import type { Article } from '@/content/articles';
+import { absolutePostImage, type Post } from '@/lib/posts';
 import { siteConfig } from '@/config';
-import { articleToOg, getPageOg, type PageOgSlug } from '@/lib/og/content';
+import { getPageOg, type PageOgSlug } from '@/lib/og/content';
 import { OG_SIZE } from '@/lib/og/types';
 
 function absoluteOgImage(pathname: string, alt: string) {
@@ -47,31 +47,39 @@ export function withPageOg(slug: PageOgSlug, metadata: Metadata): Metadata {
   };
 }
 
-export function articleMetadata(article: Article): Metadata {
-  const card = articleToOg(article);
-  const image = absoluteOgImage(`/og/article/${article.slug}`, card.alt);
-  const documentTitle = `${article.title} | ${siteConfig.name}`;
+export function postMetadata(post: Post): Metadata {
+  const title = post.metaTitle ?? post.title;
+  const documentTitle = `${title} | ${siteConfig.name}`;
+  const image = post.image
+    ? {
+        url: absolutePostImage(post.image.src),
+        alt: post.title,
+        ...(post.image.width && post.image.height
+          ? { width: post.image.width, height: post.image.height }
+          : {}),
+      }
+    : absoluteOgImage(`/og/article/${post.slug}`, `${siteConfig.shortName}: ${post.title}`);
 
   return {
-    title: article.title,
-    description: article.description,
+    title,
+    description: post.description,
     alternates: {
-      canonical: `${siteConfig.url}/blog/${article.slug}`,
+      canonical: `${siteConfig.url}/resources/${post.slug}`,
     },
     openGraph: {
       type: 'article',
       locale: siteConfig.locale,
-      url: `${siteConfig.url}/blog/${article.slug}`,
+      url: `${siteConfig.url}/resources/${post.slug}`,
       siteName: siteConfig.name,
       title: documentTitle,
-      description: article.description,
-      publishedTime: article.publishedAt,
+      description: post.description,
+      publishedTime: post.date,
       images: [image],
     },
     twitter: {
       card: 'summary_large_image',
       title: documentTitle,
-      description: article.description,
+      description: post.description,
       images: [image.url],
     },
   };

@@ -1,4 +1,4 @@
-export { withPageOg, articleMetadata } from '@/lib/og/metadata';
+export { withPageOg, postMetadata } from '@/lib/og/metadata';
 export { getPageOg, getArticleOg, pageOg } from '@/lib/og/content';
 export { createOgImage } from '@/lib/og/render';
 export { OG_SIZE } from '@/lib/og/types';

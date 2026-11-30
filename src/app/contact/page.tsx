@@ -3,13 +3,15 @@ import ContactForm from '@/components/ContactForm';
 import ScrollReveal from '@/components/ScrollReveal';
 import TextAnimate from '@/components/TextAnimate';
 import { MapPin, Mail, Phone, Clock, ShieldCheck } from 'lucide-react';
+import { JsonLdScript } from '@/components/JsonLd';
 import { siteConfig } from '@/config';
 import { withPageOg } from '@/lib/og/metadata';
+import { pageGraph } from '@/lib/schema';
 
 export const metadata: Metadata = withPageOg('contact', {
-  title: 'Contact Us & Free Revenue Analysis',
+  title: 'Free 90-Day Claims Review',
   description:
-    `Request a free 90-day claims analysis from senior ${siteConfig.name} auditors. Discover uncollected practice revenue with zero obligation.`,
+    'Request a free review of 90 days of claims. A senior analyst at PrimeCore Medical Billing sends a written report. There is no charge and no contract required.',
   alternates: {
     canonical: `${siteConfig.url}/contact`,
   },
@@ -18,21 +20,29 @@ export const metadata: Metadata = withPageOg('contact', {
 export default function ContactPage() {
   return (
     <div className="bg-paper dark:bg-ink text-ink dark:text-paper min-h-screen">
-      <section className="bg-ink text-white py-16 lg:py-24 border-b border-white/10">
+      <JsonLdScript
+        data={pageGraph('/contact', {
+          name: 'Contact Us & Free Revenue Analysis',
+          description:
+            'Request a free review of 90 days of claims. A senior analyst at PrimeCore Medical Billing sends a written report. There is no charge and no contract required.',
+          type: 'ContactPage',
+        })}
+      />
+      <section className="hero py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <ScrollReveal blur={14}>
             <div className="flex items-center gap-3 mb-4">
               <span className="rule-gold"></span>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-goldlight font-semibold">
+              <p className="font-mono text-xs uppercase tracking-[0.25em] hero-gold font-semibold">
                 Contact &amp; Practice Analysis
               </p>
             </div>
             <TextAnimate
-              text="Get Your Free Revenue Analysis"
-              className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-white"
+              text="Request the 90-day claims review"
+              className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight"
             />
-            <p className="mt-4 text-white/70 text-lg max-w-2xl leading-relaxed">
-              Send us a request to review 90 days of your claims. A senior analyst will audit your billing and present a written recovery report.
+            <p className="mt-4 hero-muted text-lg max-w-2xl leading-relaxed">
+              Send the request. A senior analyst reads 90 days of claims and sends a written report. There is no charge for the review.
             </p>
           </ScrollReveal>
         </div>
@@ -42,10 +52,10 @@ export default function ContactPage() {
         <ScrollReveal blur={12}>
           <div>
             <h2 className="font-serif text-3xl font-semibold text-ink dark:text-paper mb-4">
-              Let&apos;s talk about your practice&apos;s collections
+              What the review covers
             </h2>
             <p className="text-stone dark:text-stone/90 text-base leading-relaxed mb-8">
-              Whether you are looking to replace an underperforming billing vendor or transition in-house billing to certified specialists, our team is ready to analyze your revenue cycle.
+              Unpaid claims, appeals that were never filed, and procedures coded below the note. The report is about that practice. It is not a template.
             </p>
 
             <div className="space-y-6 font-mono text-sm text-stone dark:text-stone/90 border-t hairline pt-8">

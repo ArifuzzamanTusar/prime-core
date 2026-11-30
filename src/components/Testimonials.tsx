@@ -48,14 +48,14 @@ export default function Testimonials() {
             <div className="flex items-center gap-3 mb-4">
               <span className="rule-gold"></span>
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-golddark dark:text-goldlight font-semibold">
-                Client Proven Results
+                Practice examples
               </p>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-ink dark:text-paper">
-              Practices that switched, and what changed
+              Practices, and what they reported
             </h2>
             <p className="mt-4 text-stone dark:text-stone/90 text-base">
-              Read how leading New York medical practices reclaimed lost revenue and simplified their revenue cycle.
+              The rates below belong to those practices. They are not the trailing 90-day book.
             </p>
           </div>
         </ScrollReveal>

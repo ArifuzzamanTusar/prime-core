@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import ScrollReveal from '@/components/ScrollReveal';
+import { JsonLdScript } from '@/components/JsonLd';
 import { siteConfig } from '@/config';
 import { withPageOg } from '@/lib/og/metadata';
+import { pageGraph } from '@/lib/schema';
 
 export const metadata: Metadata = withPageOg('privacy', {
-  title: 'Privacy Policy',
-  description: `Privacy policy for ${siteConfig.legalName}.`,
+  title: 'Privacy Policy for Practices',
+  description:
+    'Privacy policy for PrimeCore Medical Billing LLC: how the firm handles practice and visitor information from the site and from a revenue analysis request.',
   alternates: {
     canonical: `${siteConfig.url}/privacy`,
   },
@@ -14,6 +17,13 @@ export const metadata: Metadata = withPageOg('privacy', {
 export default function PrivacyPage() {
   return (
     <div className="bg-paper dark:bg-ink text-ink dark:text-paper min-h-screen py-16">
+      <JsonLdScript
+        data={pageGraph('/privacy', {
+          name: 'Privacy Policy',
+          description:
+            'Privacy policy for PrimeCore Medical Billing LLC: how the firm handles practice and visitor information from the site and from a revenue analysis request.',
+        })}
+      />
       <div className="max-w-4xl mx-auto px-6">
         <ScrollReveal blur={12}>
           <h1 className="font-serif text-4xl font-semibold mb-4">Privacy Policy</h1>

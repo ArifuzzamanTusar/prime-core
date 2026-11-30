@@ -21,7 +21,10 @@ import {
   Phone,
   HelpCircle,
 } from 'lucide-react';
+import { JsonLdScript } from '@/components/JsonLd';
 import { siteConfig } from '@/config';
+import { bookComposite, resultsComparison } from '@/content/results';
+import { faqPage, pageGraph } from '@/lib/schema';
 
 const homepageOgImage = {
   url: siteConfig.ogImage,
@@ -31,62 +34,60 @@ const homepageOgImage = {
 };
 
 export const metadata: Metadata = {
+  title: {
+    absolute: 'Medical Billing in New York | PrimeCore Medical Billing',
+  },
+  description: siteConfig.description,
   openGraph: {
     type: 'website',
     locale: siteConfig.locale,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
-    description: siteConfig.shortDescription,
+    title: 'Medical Billing in New York | PrimeCore Medical Billing',
+    description: siteConfig.description,
     images: [homepageOgImage],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
-    description: `Certified coders, transparent reporting, and a ${siteConfig.metrics.cleanClaimRate} clean claim rate for medical practices.`,
+    title: 'Medical Billing in New York | PrimeCore Medical Billing',
+    description: siteConfig.description,
     images: [homepageOgImage.url],
   },
 };
 
 export default function HomePage() {
   const trustHighlights = [
-    'HIPAA Compliant',
-    'AAPC-Certified Coders',
-    '95%+ Clean Claim Rate',
-    'New York-Based Team',
-    'No Long-Term Lock-In',
+    'HIPAA compliant',
+    'AAPC-certified coders',
+    '96.8% clean claims, trailing 90 days',
+    'One New York office',
+    'Month to month',
   ];
 
   const whyReasons = [
     {
-      num: '01',
-      title: 'Certified coders, not call-center staff',
-      desc: 'Every claim is touched by an AAPC-certified coder who understands your specialty’s documentation and payer nuances.',
+      title: 'A certified coder, not a call center',
+      desc: 'An AAPC-certified coder assigned to the specialty reads the chart. Core coding is not sent to an uncertified queue.',
     },
     {
-      num: '02',
-      title: 'Full transparency, no black box',
-      desc: 'You get a real-time dashboard and a weekly ledger — the same numbers we look at internally, not a curated summary.',
+      title: 'The Monday ledger is the working book',
+      desc: 'The weekly ledger shows clean claims, days in A/R, and what is still open. It is the same set of numbers used to run the account.',
     },
     {
-      num: '03',
-      title: 'Denials worked, not written off',
-      desc: 'Every denial is triaged, appealed, and tracked to resolution. We treat a denial as unfinished revenue, not a loss.',
+      title: 'A denial stays open until it is worked',
+      desc: 'Triage starts within 24 hours. An appeal goes out when the note supports the service. A write-off waits for medical director authorization.',
     },
     {
-      num: '04',
-      title: 'A dedicated account lead',
-      desc: 'One senior point of contact who knows your practice, not a rotating queue of anonymous support tickets.',
+      title: 'One account lead',
+      desc: 'The same person knows the payer mix and the open claims. The practice is not handed to a new ticket queue each month.',
     },
     {
-      num: '05',
-      title: 'Month-to-month accountability',
-      desc: 'We earn your business every month. No multi-year lock-in contracts designed to protect a vendor’s revenue over yours.',
+      title: 'Month to month',
+      desc: 'There is no multi-year lock-in. If the ledger does not justify the fee, the practice can leave.',
     },
     {
-      num: '06',
-      title: 'Built for compliance from day one',
-      desc: 'HIPAA-compliant infrastructure, documented audit trails, and coding practices built to withstand payer scrutiny.',
+      title: 'A BAA before any chart is opened',
+      desc: 'A Business Associate Agreement is signed before a claim sample is reviewed. Coding changes are written down so a payer audit has a trail.',
     },
   ];
 
@@ -94,79 +95,91 @@ export default function HomePage() {
     {
       icon: FileCheck,
       title: 'Charge Entry & Coding',
-      desc: 'Certified coders convert documentation into accurate, compliant claims — the first line of defense against denials.',
+      href: '/services/charge-entry-coding',
+      desc: 'The coder works from the note. A missing side, level, or implant is sent back before the claim goes out.',
     },
     {
       icon: ArrowRight,
       title: 'Claims Submission',
-      desc: 'Scrubbed, validated, and submitted daily. Errors are caught before they ever reach a payer clearinghouse.',
+      href: '/services',
+      desc: 'Scrubbed and submitted daily. An edit that can be caught here does not go to the clearinghouse. This step has no separate page.',
     },
     {
       icon: RefreshCw,
       title: 'Denial Management',
-      desc: 'Root-cause analysis on every denial, with appeals filed and tracked until resolved — not written off.',
+      href: '/services/denial-management',
+      desc: 'The reason code is read. An appeal is filed when the chart supports the service, and tracked until it is paid or authorized for write-off.',
     },
     {
       icon: CreditCard,
       title: 'Payment Posting',
-      desc: 'ERA/EOB payments posted and reconciled daily, so your financials reflect reality at all times.',
+      href: '/services/payment-posting',
+      desc: 'ERA and EOB payments are posted daily and matched to what the payer actually paid.',
     },
     {
       icon: UserCheck,
       title: 'Patient Billing & A/R',
-      desc: 'Clear statements and respectful follow-up that protects patient relationships while recovering balances.',
+      href: '/services/patient-billing-ar',
+      desc: 'The statement says what is owed and why. Follow-up covers balances past 60, 90, and 120 days.',
     },
     {
       icon: PieChart,
       title: 'Reporting & Analytics',
-      desc: 'A live dashboard and weekly ledger covering every KPI that determines the financial health of your practice.',
+      href: '/services/reporting-analytics',
+      desc: 'A weekly ledger and a dashboard in the practice system. The account lead reviews payer patterns once a month.',
     },
   ];
 
   const onboardingSteps = [
     {
-      step: '1',
       title: 'Free Revenue Analysis',
-      desc: 'We review your last 90 days of claims and identify exactly where revenue is being lost to denials and undercoding.',
+      desc: 'A senior reviewer reads the trailing 90 days: unpaid claims, unfiled appeals, and undercoded procedures. The report is written. There is no charge.',
     },
     {
-      step: '2',
       title: 'Onboarding & Setup',
-      desc: 'We integrate seamlessly with your EHR/PM system and assign your dedicated senior account lead and coding team.',
+      desc: 'The team works in the practice EHR: Epic, eClinicalWorks, Athenahealth, Kareo/Tebra, ModMed, AdvancedMD, NextGen, or Cerner. An account lead and a coder are assigned.',
     },
     {
-      step: '3',
       title: 'Active Billing Cycle',
-      desc: 'Coding, submission, denial management, and posting run daily — while your staff stays focused on patient care.',
+      desc: 'Coding, submission, denials, and posting run on the practice schedule. Most practices are submitting claims within 10 to 14 business days.',
     },
     {
-      step: '4',
       title: 'Weekly Ledger & Review',
-      desc: 'You see every KPI weekly and meet with your account lead monthly to review performance and payer trends.',
+      desc: 'The ledger arrives weekly. The account lead meets monthly to go through open claims and payer patterns.',
     },
   ];
 
   const faqs = [
     {
       q: 'How fast can PrimeCore onboard our practice?',
-      a: 'Most practices are fully onboarded and submitting claims through PrimeCore within 10 to 14 business days, with zero disruption to active cash flow.',
+      a: 'PrimeCore has most practices submitting claims within 10 to 14 business days. Claims already in process are not stopped for the switch.',
     },
     {
       q: 'Do you require a long-term contract lock-in?',
-      a: 'No. We operate on month-to-month service agreements because we believe in earning your business every single month through measurable performance.',
+      a: 'No. A PrimeCore agreement is month to month. There is no multi-year term.',
     },
     {
       q: 'Which EHR and practice management systems do you support?',
-      a: 'We integrate with all major systems including Epic, eClinicalWorks, Athenahealth, Kareo/Tebra, ModMed, AdvancedMD, NextGen, and Cerner.',
+      a: 'PrimeCore works in Epic, eClinicalWorks, Athenahealth, Kareo/Tebra, ModMed, AdvancedMD, NextGen, and Cerner. The practice does not change systems.',
     },
     {
       q: 'What is included in the Free Revenue Analysis?',
-      a: 'A senior certified auditor reviews a sample of your trailing 90-day claims, identifies unpaid claims, unfiled appeals, and undercoded procedures, and provides a line-item recovery report.',
+      a: 'A PrimeCore senior reviewer reads the trailing 90 days and lists unpaid claims, unfiled appeals, and undercoded procedures. The report is written. There is no charge, and no contract is required to receive it.',
     },
   ];
 
   return (
     <div className="bg-paper dark:bg-ink text-ink dark:text-paper min-h-screen">
+      <JsonLdScript
+        data={pageGraph(
+          '/',
+          {
+            name: 'Medical Billing Services in New York',
+            description: siteConfig.description,
+          },
+          [faqPage('/', faqs.map((item) => ({ question: item.q, answer: item.a })))],
+        )}
+      />
       {/* ================= HERO SECTION ================= */}
       <section className="relative overflow-hidden border-b hairline">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-20 lg:pt-20 lg:pb-28 grid lg:grid-cols-2 gap-12 items-center">
@@ -174,14 +187,14 @@ export default function HomePage() {
             <div className="flex items-center gap-3 mb-6">
               <span className="rule-gold"></span>
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-golddark dark:text-goldlight font-semibold">
-                Revenue Cycle Management &mdash; New York
+                Revenue cycle management, New York
               </p>
             </div>
 
             <HeroHeadline />
 
             <p className="mt-6 text-lg text-stone dark:text-stone/90 max-w-lg leading-relaxed">
-              PrimeCore is the revenue cycle partner for practices that refuse to leave money on the table. Certified coders, transparent reporting, and a 95%+ clean claim rate &mdash; not promises, a track record.
+              PrimeCore Medical Billing codes, submits, and collects for New York physician practices from one office at 100 Park Avenue, 16th Floor, New York, NY 10017. The trailing 90-day book is 96.8% clean claims, 28 days in A/R, 98.2% net collection, and 89.4% appeal resolution. Those figures describe the book, not one practice.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
@@ -202,7 +215,7 @@ export default function HomePage() {
 
             <p className="mt-5 text-xs text-stone dark:text-stone/80 font-mono tracking-wide flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-golddark dark:text-goldlight inline shrink-0" />
-              <span>No commitment required. A senior analyst reviews your last 90 days of claims.</span>
+              <span>No charge. A senior analyst reviews the last 90 days of claims.</span>
             </p>
 
             <div className="mt-10 pt-8 border-t hairline flex flex-wrap gap-x-8 gap-y-3">
@@ -210,7 +223,7 @@ export default function HomePage() {
                 <span className="w-5 h-5 rounded-full bg-ink dark:bg-paper flex items-center justify-center shrink-0">
                   <Check className="w-3 h-3 text-goldlight dark:text-ink" />
                 </span>
-                <span className="text-sm font-semibold text-ink dark:text-paper">95%+ Clean Claim Rate</span>
+                <span className="text-sm font-semibold text-ink dark:text-paper">96.8% clean claims</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-ink dark:bg-paper flex items-center justify-center shrink-0">
@@ -222,7 +235,7 @@ export default function HomePage() {
                 <span className="w-5 h-5 rounded-full bg-ink dark:bg-paper flex items-center justify-center shrink-0">
                   <Check className="w-3 h-3 text-goldlight dark:text-ink" />
                 </span>
-                <span className="text-sm font-semibold text-ink dark:text-paper">NY&ndash;Focused Experts</span>
+                <span className="text-sm font-semibold text-ink dark:text-paper">One New York office</span>
               </div>
             </div>
           </ScrollReveal>
@@ -257,19 +270,24 @@ export default function HomePage() {
               </p>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-ink dark:text-paper">
-              Billing companies are common. Accountable partners are not.
+              How does PrimeCore get paid on a claim?
             </h2>
             <p className="mt-4 text-stone dark:text-stone/90 text-lg leading-relaxed">
-              Most billing vendors optimize for volume. We optimize for your collections, and we show our work every step of the way.
+              PrimeCore keeps the account open until the allowable is collected or a medical director authorizes the write-off. A clearinghouse fee does not change if the claim is written off. The weekly ledger shows which claims are still open.
             </p>
+            <Link
+              href="/why-primecore"
+              className="mt-6 inline-flex text-sm font-semibold text-ink dark:text-paper border-b border-gold pb-0.5 hover:text-golddark dark:hover:text-goldlight transition-colors"
+            >
+              Why practices choose PrimeCore
+            </Link>
           </div>
         </ScrollReveal>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14">
           {whyReasons.map((item, idx) => (
-            <ScrollReveal key={item.num} delay={idx * 0.08} blur={10}>
+            <ScrollReveal key={item.title} delay={idx * 0.08} blur={10}>
               <div className="pt-5 border-t-2 border-gold/80 hover:border-golddark dark:hover:border-goldlight transition-colors">
-                <p className="font-serif text-2xl text-golddark dark:text-goldlight font-semibold mb-3">{item.num}</p>
                 <h3 className="font-serif text-xl font-semibold mb-2 text-ink dark:text-paper">{item.title}</h3>
                 <p className="text-stone dark:text-stone/90 leading-relaxed text-[15px]">{item.desc}</p>
               </div>
@@ -292,11 +310,11 @@ export default function HomePage() {
                 <div className="flex items-center gap-3 mb-4">
                   <span className="rule-gold"></span>
                   <p className="font-mono text-xs uppercase tracking-[0.25em] text-golddark dark:text-goldlight font-semibold">
-                    Full-Service RCM
-                  </p>
-                </div>
+                  The cycle
+                </p>
+              </div>
                 <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-ink dark:text-paper">
-                  One partner across the entire revenue cycle
+                  From the note to the deposit
                 </h2>
               </div>
               <Link
@@ -327,7 +345,7 @@ export default function HomePage() {
                       </p>
                     </div>
                     <Link
-                      href="/services"
+                      href={service.href}
                       className="text-xs font-mono font-semibold text-golddark dark:text-goldlight uppercase tracking-wider hover:underline flex items-center gap-1 pt-2"
                     >
                       <span>Learn detail</span> &rarr;
@@ -341,7 +359,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= PERFORMANCE METRICS ================= */}
-      <section id="results" className="bg-ink text-white">
+      <section id="results" className="band">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-24 lg:py-32">
           <ScrollReveal blur={14}>
             <div className="max-w-2xl mb-16">
@@ -352,10 +370,10 @@ export default function HomePage() {
                 </p>
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight">
-                Best-in-class, by the numbers
+                What is the PrimeCore clean claim rate?
               </h2>
               <p className="mt-4 text-white/60 text-lg leading-relaxed">
-                Industry benchmarks are easy to claim and rarely disclosed. Ours are visible to every client, every week.
+                PrimeCore&apos;s trailing 90-day book is 96.8% clean claims, 28 days in A/R, 98.2% net collection, and 89.4% appeal resolution. The composite covers active practices. It is not a forecast for one group. The same numbers are on the weekly ledger.
               </p>
             </div>
           </ScrollReveal>
@@ -363,31 +381,33 @@ export default function HomePage() {
           <div className="grid sm:grid-cols-3 gap-10 lg:gap-16 border-t border-white/15 pt-14">
             <ScrollReveal delay={0.1} blur={12}>
               <p className="ledger-num font-mono text-6xl lg:text-7xl text-goldlight font-medium">
-                96.8<span className="text-3xl align-top">%</span>
+                {bookComposite.cleanClaimRate}
+                <span className="text-3xl align-top">%</span>
               </p>
               <p className="mt-4 text-sm uppercase tracking-wide text-white/70 font-semibold">
                 Clean Claim Rate
               </p>
               <p className="mt-2 text-white/50 text-sm leading-relaxed">
-                National specialty average sits closer to 75&ndash;85%.
+                Published specialty range: {resultsComparison[0].industry}.
               </p>
             </ScrollReveal>
 
             <ScrollReveal delay={0.2} blur={12}>
               <p className="ledger-num font-mono text-6xl lg:text-7xl text-goldlight font-medium">
-                28
+                {bookComposite.daysInAr}
               </p>
               <p className="mt-4 text-sm uppercase tracking-wide text-white/70 font-semibold">
                 Days in A/R
               </p>
               <p className="mt-2 text-white/50 text-sm leading-relaxed">
-                Roughly half the national medical specialty average.
+                Published range: 45 to 55 days.
               </p>
             </ScrollReveal>
 
             <ScrollReveal delay={0.3} blur={12}>
               <p className="ledger-num font-mono text-6xl lg:text-7xl text-goldlight font-medium">
-                98.2<span className="text-3xl align-top">%</span>
+                {bookComposite.netCollectionRate}
+                <span className="text-3xl align-top">%</span>
               </p>
               <p className="mt-4 text-sm uppercase tracking-wide text-white/70 font-semibold">
                 Net Collection Rate
@@ -398,12 +418,36 @@ export default function HomePage() {
             </ScrollReveal>
           </div>
 
+          <div className="mt-14 overflow-x-auto">
+            <table className="w-full text-left border-collapse text-sm">
+              <caption className="text-left font-mono text-xs uppercase tracking-[0.18em] text-goldlight mb-4">
+                Trailing 90-day book composite, not a single practice
+              </caption>
+              <thead>
+                <tr className="border-b border-white/15 font-mono text-xs uppercase tracking-wider text-white/70">
+                  <th scope="col" className="py-3 pr-4 font-semibold">Metric</th>
+                  <th scope="col" className="py-3 pr-4 font-semibold">Industry range</th>
+                  <th scope="col" className="py-3 font-semibold text-goldlight">PrimeCore</th>
+                </tr>
+              </thead>
+              <tbody>
+                {resultsComparison.map((row) => (
+                  <tr key={row.metric} className="border-b border-white/10">
+                    <th scope="row" className="py-4 pr-4 font-semibold text-white">{row.metric}</th>
+                    <td className="py-4 pr-4 font-mono text-white/70">{row.industry}</td>
+                    <td className="py-4 font-mono font-semibold text-goldlight">{row.primecore}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
           <div className="mt-14 pt-6 border-t border-white/10 flex items-center justify-between">
             <Link
               href="/results"
               className="inline-flex items-center gap-2 text-sm font-semibold text-goldlight border-b border-goldlight/60 pb-0.5 hover:text-white hover:border-white transition-colors"
             >
-              <span>See the full performance breakdown &amp; case studies</span>
+              <span>Read the results ledger</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -421,26 +465,18 @@ export default function HomePage() {
               </p>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-ink dark:text-paper">
-              Onboarding in four steps, not four months
+              How long does PrimeCore take to submit the first claim?
             </h2>
             <p className="mt-3 text-stone dark:text-stone/90 text-base">
-              A structured transition process designed to eliminate cash flow gaps.
+              PrimeCore has most practices submitting within 10 to 14 business days. The agreement is month to month.
             </p>
           </div>
         </ScrollReveal>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 relative">
-          <div
-            className="hidden lg:block absolute top-6 left-0 right-0 h-px bg-hair"
-            aria-hidden="true"
-          />
-
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
           {onboardingSteps.map((s, idx) => (
-            <ScrollReveal key={s.step} delay={idx * 0.1} blur={10}>
-              <div className="relative">
-                <div className="w-12 h-12 rounded-full btn-gold flex items-center justify-center font-mono text-sm font-bold relative z-10 mb-6 shadow-md">
-                  {s.step}
-                </div>
+            <ScrollReveal key={s.title} delay={idx * 0.1} blur={10}>
+              <div className="relative border-t-2 border-gold/80 pt-5">
                 <h3 className="font-serif text-lg font-semibold mb-2 text-ink dark:text-paper">
                   {s.title}
                 </h3>
@@ -467,7 +503,7 @@ export default function HomePage() {
               </p>
             </div>
             <h2 className="font-serif text-3xl font-semibold tracking-tight text-ink dark:text-paper">
-              Clear answers for practice leaders
+              Questions practice administrators ask
             </h2>
           </div>
         </ScrollReveal>
@@ -476,19 +512,25 @@ export default function HomePage() {
           {faqs.map((faq, idx) => (
             <ScrollReveal key={idx} delay={idx * 0.08} blur={8}>
               <div className="bg-cream dark:bg-white/[0.03] border hairline rounded-md p-6 h-full">
-                <h3 className="font-serif text-lg font-semibold text-ink dark:text-paper mb-2 flex items-start gap-2">
+                <h2 className="font-serif text-lg font-semibold text-ink dark:text-paper mb-2 flex items-start gap-2">
                   <HelpCircle className="w-5 h-5 text-golddark dark:text-goldlight shrink-0 mt-0.5" />
                   <span>{faq.q}</span>
-                </h3>
+                </h2>
                 <p className="text-stone dark:text-stone/90 text-sm leading-relaxed pl-7">{faq.a}</p>
               </div>
             </ScrollReveal>
           ))}
         </div>
+        <p className="mt-10 text-stone dark:text-stone/90">
+          <Link href="/faq" className="text-golddark underline dark:text-goldlight">
+            Other questions
+          </Link>
+          , on the work, the agreement, and the ledger, are on their own page.
+        </p>
       </section>
 
       {/* ================= FINAL CTA / CONTACT FORM ================= */}
-      <section id="contact" className="bg-ink text-white">
+      <section id="contact" className="band">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-24 lg:py-32 grid lg:grid-cols-2 gap-16 items-start">
           <ScrollReveal blur={14}>
             <div>
@@ -500,11 +542,11 @@ export default function HomePage() {
               </div>
 
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight leading-tight">
-                See exactly what&apos;s<br />being left uncollected.
+                What does the PrimeCore free review cover?
               </h2>
 
               <p className="mt-6 text-white/60 text-lg leading-relaxed max-w-md">
-                A senior analyst reviews 90 days of your claims and returns a written breakdown &mdash; no cost, no obligation, and no generic sales pitch.
+                A PrimeCore senior analyst reads the last 90 days of claims and sends a written report. There is no charge. No contract is required to receive it.
               </p>
 
               <div className="mt-10 space-y-5 font-mono text-sm text-white/70">
@@ -530,10 +572,10 @@ export default function HomePage() {
 
               <div className="mt-12 p-6 bg-white/[0.03] border border-white/10 rounded-md max-w-md">
                 <p className="text-xs font-mono uppercase tracking-widest text-goldlight font-semibold mb-2">
-                  Guaranteed Privacy &amp; Security
+                  Before any chart is shared
                 </p>
                 <p className="text-xs text-white/50 leading-relaxed">
-                  All claims sampling and practice data shared with {siteConfig.shortName} is protected under executed Business Associate Agreements (BAA) and 256-bit encrypted data standards.
+                  A Business Associate Agreement is signed before a claim sample is reviewed. Files are encrypted in transit and at rest.
                 </p>
               </div>
             </div>

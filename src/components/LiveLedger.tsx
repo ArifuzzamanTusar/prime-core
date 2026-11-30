@@ -1,25 +1,10 @@
-'use client';
-
-import { useState, useEffect } from 'react';
 import { Activity, ShieldCheck } from 'lucide-react';
+import { bookComposite, resultsComparison } from '@/content/results';
 
 export default function LiveLedger() {
-  const [cleanRate, setCleanRate] = useState(90.0);
-  const [daysAR, setDaysAR] = useState(42);
-  const [netCollection, setNetCollection] = useState(91.0);
-
-  useEffect(() => {
-    // Smooth ticker effect on initial render
-    const timer1 = setTimeout(() => setCleanRate(96.8), 200);
-    const timer2 = setTimeout(() => setDaysAR(28), 350);
-    const timer3 = setTimeout(() => setNetCollection(98.2), 500);
-
-    return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
-    };
-  }, []);
+  const cleanRate = bookComposite.cleanClaimRate;
+  const daysAR = bookComposite.daysInAr;
+  const netCollection = bookComposite.netCollectionRate;
 
   return (
     <div className="bg-ink rounded-md p-8 sm:p-10 shadow-2xl border border-white/10 relative overflow-hidden">
@@ -48,7 +33,7 @@ export default function LiveLedger() {
             <div className="flex items-center gap-2">
               <p className="text-white/95 text-sm font-medium">Clean Claim Rate</p>
               <span className="text-[10px] bg-gold/20 text-goldlight font-mono px-1.5 py-0.5 rounded">
-                +14.2% vs avg
+                vs {resultsComparison[0].industry}
               </span>
             </div>
             <p className="text-white/70 text-xs font-mono mt-1">first-pass acceptance before rejections</p>
@@ -63,7 +48,7 @@ export default function LiveLedger() {
             <div className="flex items-center gap-2">
               <p className="text-white/95 text-sm font-medium">Days in A/R</p>
               <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-mono px-1.5 py-0.5 rounded">
-                -22 days faster
+                vs {resultsComparison[1].industry}
               </span>
             </div>
             <p className="text-white/70 text-xs font-mono mt-1">average turnaround across full book</p>

@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import ScrollReveal from '@/components/ScrollReveal';
+import { JsonLdScript } from '@/components/JsonLd';
 import { siteConfig } from '@/config';
 import { withPageOg } from '@/lib/og/metadata';
+import { pageGraph } from '@/lib/schema';
 
 export const metadata: Metadata = withPageOg('hipaa', {
-  title: 'HIPAA Compliance Notice',
-  description: `HIPAA compliance standards and security posture at ${siteConfig.name}.`,
+  title: 'HIPAA Notice for Practices',
+  description:
+    'HIPAA notice for PrimeCore Medical Billing. A Business Associate Agreement is signed before any chart is opened. Files use TLS in transit and AES-256 at rest.',
   alternates: {
     canonical: `${siteConfig.url}/hipaa`,
   },
@@ -13,6 +16,14 @@ export const metadata: Metadata = withPageOg('hipaa', {
 
 export default function HIPAACompliancePage() {
   return (
+    <>
+      <JsonLdScript
+        data={pageGraph('/hipaa', {
+          name: 'HIPAA Compliance Notice',
+          description:
+            'HIPAA notice for PrimeCore Medical Billing. A Business Associate Agreement is signed before any chart is opened. Files use TLS in transit and AES-256 at rest.',
+        })}
+      />
     <div className="bg-paper dark:bg-ink text-ink dark:text-paper min-h-screen py-16">
       <div className="max-w-4xl mx-auto px-6">
         <ScrollReveal blur={12}>
@@ -21,12 +32,12 @@ export default function HIPAACompliancePage() {
           
           <div className="space-y-6 text-stone dark:text-stone/90 text-base leading-relaxed">
             <p>
-              At {siteConfig.name}, HIPAA compliance is fundamental to every aspect of our technology infrastructure and operational workflows.
+              HIPAA sets how charts and claims are handled at {siteConfig.name}.
             </p>
             
             <h2 className="font-serif text-2xl font-semibold text-ink dark:text-paper pt-4">Business Associate Agreements (BAA)</h2>
             <p>
-              Before receiving or accessing any Protected Health Information (PHI), {siteConfig.shortName} executes a comprehensive Business Associate Agreement (BAA) with your medical practice defining strict data handling protocols.
+              Before any protected health information is received, {siteConfig.shortName} signs a Business Associate Agreement with the practice. The agreement sets the handling rules.
             </p>
             
             <h2 className="font-serif text-2xl font-semibold text-ink dark:text-paper pt-4">Technical Safeguards</h2>
@@ -45,5 +56,6 @@ export default function HIPAACompliancePage() {
         </ScrollReveal>
       </div>
     </div>
+    </>
   );
 }

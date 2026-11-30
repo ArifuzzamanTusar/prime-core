@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import ScrollReveal from '@/components/ScrollReveal';
+import { JsonLdScript } from '@/components/JsonLd';
 import { siteConfig } from '@/config';
 import { withPageOg } from '@/lib/og/metadata';
+import { pageGraph } from '@/lib/schema';
 
 export const metadata: Metadata = withPageOg('terms', {
-  title: 'Terms of Service',
-  description: `Terms of service for ${siteConfig.legalName}.`,
+  title: 'Terms of Service for Clients',
+  description:
+    'Terms of service for PrimeCore Medical Billing LLC. The agreement covers the revenue cycle work, month-to-month terms, and how a practice starts or leaves.',
   alternates: {
     canonical: `${siteConfig.url}/terms`,
   },
@@ -14,6 +17,13 @@ export const metadata: Metadata = withPageOg('terms', {
 export default function TermsPage() {
   return (
     <div className="bg-paper dark:bg-ink text-ink dark:text-paper min-h-screen py-16">
+      <JsonLdScript
+        data={pageGraph('/terms', {
+          name: 'Terms of Service',
+          description:
+            'Terms of service for PrimeCore Medical Billing LLC. The agreement covers the revenue cycle work, month-to-month terms, and how a practice starts or leaves.',
+        })}
+      />
       <div className="max-w-4xl mx-auto px-6">
         <ScrollReveal blur={12}>
           <h1 className="font-serif text-4xl font-semibold mb-4">Terms of Service</h1>

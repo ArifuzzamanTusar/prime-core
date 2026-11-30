@@ -1,18 +1,21 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import LiveLedger from '@/components/LiveLedger';
 import RevenueCalculator from '@/components/RevenueCalculator';
 import Testimonials from '@/components/Testimonials';
 import ScrollReveal from '@/components/ScrollReveal';
 import TextAnimate from '@/components/TextAnimate';
 import { CheckCircle } from 'lucide-react';
+import { JsonLdScript } from '@/components/JsonLd';
 import { siteConfig } from '@/config';
 import { resultsComparison } from '@/content/results';
 import { withPageOg } from '@/lib/og/metadata';
+import { pageGraph } from '@/lib/schema';
 
 export const metadata: Metadata = withPageOg('results', {
-  title: 'Performance Results & Trailing 90-Day Ledger',
+  title: 'Trailing 90-Day Book Results',
   description:
-    `Review ${siteConfig.name} proven track record: ${siteConfig.metrics.cleanClaimRatePrecise} clean claim rate, ${siteConfig.metrics.daysInArFormatted} in A/R, and transparent collections growth.`,
+    'The PrimeCore trailing 90-day book is 96.8% clean claims, 28 days in A/R, 98.2% net collection, and 89.4% appeal resolution. Not one practice.',
   alternates: {
     canonical: `${siteConfig.url}/results`,
   },
@@ -23,22 +26,29 @@ export default function ResultsPage() {
 
   return (
     <div className="bg-paper dark:bg-ink text-ink dark:text-paper min-h-screen">
+      <JsonLdScript
+        data={pageGraph('/results', {
+          name: 'Performance Results & Trailing 90-Day Ledger',
+          description:
+            'The PrimeCore trailing 90-day book is 96.8% clean claims, 28 days in A/R, 98.2% net collection, and 89.4% appeal resolution. Not one practice.',
+        })}
+      />
       {/* Hero Banner */}
-      <section className="bg-ink text-white py-16 lg:py-24 border-b border-white/10">
+      <section className="hero py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <ScrollReveal blur={14}>
             <div className="flex items-center gap-3 mb-4">
               <span className="rule-gold"></span>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-goldlight font-semibold">
-                Measurable Performance
+              <p className="font-mono text-xs uppercase tracking-[0.25em] hero-gold font-semibold">
+                The book
               </p>
             </div>
             <TextAnimate
-              text="Results You Can Verify Every Week"
-              className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-white"
+              text="The trailing 90-day book"
+              className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight"
             />
-            <p className="mt-4 text-white/70 text-lg max-w-2xl leading-relaxed">
-              We don&apos;t ask for trust based on marketing claims. We prove our worth through live, transparent performance ledgers updated every single week.
+            <p className="mt-4 hero-muted text-lg max-w-2xl leading-relaxed">
+              PrimeCore Medical Billing&apos;s trailing 90-day book is 96.8% clean claims, 28 days in A/R, 98.2% net collection, and 89.4% appeal resolution. The composite covers active practices. A single practice reads its own weekly ledger.
             </p>
           </ScrollReveal>
         </div>
@@ -53,10 +63,14 @@ export default function ResultsPage() {
                 Book Composite
               </span>
               <h2 className="font-serif text-3xl font-semibold text-ink dark:text-paper mb-4">
-                Real-Time Trailing 90-Day Metrics
+                What does the PrimeCore book include?
               </h2>
               <p className="text-stone dark:text-stone/90 leading-relaxed mb-6">
-                Our composite metrics reflect active medical practices across New York State in specialties ranging from Orthopedics and Neurology to Cardiology and Internal Medicine.
+                The PrimeCore book is the trailing 90 days of active New York practices, including orthopedics, neurology, cardiology, and internal medicine. It is checked weekly against 835/ERA remittance. A single practice reads its own weekly ledger.{' '}
+                <Link href="/why-primecore" className="text-golddark dark:text-goldlight underline">
+                  Why practices choose PrimeCore
+                </Link>{' '}
+                explains how the book differs from a single practice.
               </p>
               <div className="space-y-4 font-mono text-sm">
                 <div className="flex items-center gap-3 p-3 bg-cream dark:bg-white/[0.04] rounded border hairline">
@@ -65,7 +79,7 @@ export default function ResultsPage() {
                 </div>
                 <div className="flex items-center gap-3 p-3 bg-cream dark:bg-white/[0.04] rounded border hairline">
                   <CheckCircle className="w-5 h-5 text-golddark dark:text-goldlight shrink-0" />
-                  <span>Zero artificial write-offs or balance masking</span>
+                  <span>Write-offs are not used to improve the rate</span>
                 </div>
               </div>
             </div>
@@ -80,16 +94,19 @@ export default function ResultsPage() {
         <ScrollReveal blur={12} delay={0.1}>
           <div className="mt-20">
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-ink dark:text-paper mb-8 text-center">
-              PrimeCore vs. Industry Average Benchmarks
+              How does the PrimeCore book compare with the published ranges?
             </h2>
             <div className="overflow-x-auto rounded-md border hairline shadow-sm">
               <table className="w-full text-left border-collapse">
+                <caption className="text-left font-mono text-xs uppercase tracking-[0.18em] text-golddark dark:text-goldlight mb-4">
+                  Trailing 90-day book composite compared with the stated industry range
+                </caption>
                 <thead>
                   <tr className="bg-ink text-white font-mono text-xs uppercase tracking-wider">
-                    <th className="p-4 border-b border-white/10">Key Metric</th>
-                    <th className="p-4 border-b border-white/10">Industry Standard</th>
-                    <th className="p-4 border-b border-white/10 text-goldlight font-bold">PrimeCore Average</th>
-                    <th className="p-4 border-b border-white/10">Practice Impact</th>
+                    <th scope="col" className="p-4 border-b border-white/10">Metric</th>
+                    <th scope="col" className="p-4 border-b border-white/10">Published range</th>
+                    <th scope="col" className="p-4 border-b border-white/10 text-goldlight font-bold">Book</th>
+                    <th scope="col" className="p-4 border-b border-white/10">How to read it</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y hairline text-sm">
@@ -102,7 +119,7 @@ export default function ResultsPage() {
                           : 'bg-cream dark:bg-white/[0.03]'
                       }
                     >
-                      <td className="p-4 font-semibold text-ink dark:text-paper">{row.metric}</td>
+                      <th scope="row" className="p-4 font-semibold text-ink dark:text-paper">{row.metric}</th>
                       <td className="p-4 text-stone dark:text-stone/90 font-mono">{row.industry}</td>
                       <td className="p-4 font-mono font-bold text-golddark dark:text-goldlight bg-gold/10">
                         {row.primecore}

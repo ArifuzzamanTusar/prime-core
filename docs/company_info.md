@@ -141,7 +141,7 @@ Profile figures used across the site:
 | Clean claim rate | 95%+ (stated precisely as 96.8%) |
 | Average days in A/R | 28 days |
 | Collections growth | +12% to +18% |
-| Denial overturn rate (profile) | 84% |
+| Denial appeal resolution rate | 89.4% |
 
 Benchmark table published on the results ledger:
 
@@ -152,7 +152,7 @@ Benchmark table published on the results ledger:
 | Net collection rate | 86% – 91% | 98.2% | More of the contracted fee schedule actually collected |
 | Denial appeal resolution rate | under 40% | 89.4% | Appeals tracked until rejections become revenue |
 
-The results page describes the 98.2% net collection rate as a top tier of realization against contracted payer fee schedules. The live ledger on the site also presents a 96.8% clean claim rate as 14.2 points above a stated industry average, 28 days in A/R as 22 days faster, and a 98.2% net collection rate.
+The results page describes the 98.2% net collection rate as realization against contracted payer fee schedules. The same four rows are the only book-composite figures. Individual practice stories on the site are labeled separately and are not this composite.
 
 ## Principles
 

@@ -28,24 +28,25 @@ export default function HeroHeadline() {
   return (
     <motion.h1
       variants={containerVariants}
-      initial="hidden"
+      initial={false}
       animate="visible"
       className="font-serif text-4xl sm:text-5xl lg:text-[4rem] leading-[1.04] font-semibold text-ink dark:text-paper tracking-tight"
     >
-      <motion.span variants={wordVariants} className="inline-block mr-[0.25em]">
+      <motion.span initial={false} variants={wordVariants} className="inline-block mr-[0.25em]">
         Every
       </motion.span>
-      <motion.span variants={wordVariants} className="inline-block mr-[0.25em]">
+      <motion.span initial={false} variants={wordVariants} className="inline-block mr-[0.25em]">
         dollar
       </motion.span>
       <br className="hidden sm:block" />
-      <motion.span variants={wordVariants} className="inline-block mr-[0.25em]">
+      <motion.span initial={false} variants={wordVariants} className="inline-block mr-[0.25em]">
         you&apos;ve
       </motion.span>
-      <motion.span variants={wordVariants} className="inline-block mr-[0.25em]">
+      <motion.span initial={false} variants={wordVariants} className="inline-block mr-[0.25em]">
         earned,
       </motion.span>
       <motion.span
+        initial={false}
         variants={wordVariants}
         className="inline-block italic font-medium text-golddark dark:text-goldlight"
       >

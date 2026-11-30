@@ -292,6 +292,7 @@ export async function createOgImage(content: OgContent) {
     'Cache-Control',
     'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800',
   );
+  response.headers.set('X-Robots-Tag', 'noindex');
 
   return response;
 }

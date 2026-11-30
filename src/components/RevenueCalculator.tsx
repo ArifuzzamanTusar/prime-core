@@ -3,13 +3,14 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Calculator } from 'lucide-react';
+import { bookComposite } from '@/content/results';
 
 export default function RevenueCalculator() {
   const [monthlyCharges, setMonthlyCharges] = useState(150000);
   const [currentCollectionRate, setCurrentCollectionRate] = useState(86);
 
   // Math calculations based on industry benchmarks
-  const targetCollectionRate = 98.2;
+  const targetCollectionRate = bookComposite.netCollectionRate;
   const currentMonthlyCollected = (monthlyCharges * currentCollectionRate) / 100;
   const primeCoreMonthlyCollected = (monthlyCharges * targetCollectionRate) / 100;
   const monthlyRevenueGain = Math.max(0, primeCoreMonthlyCollected - currentMonthlyCollected);
@@ -22,13 +23,13 @@ export default function RevenueCalculator() {
       <div className="max-w-2xl mb-8 relative z-10">
         <div className="flex items-center gap-2 text-goldlight font-mono text-xs uppercase tracking-widest mb-3">
           <Calculator className="w-4 h-4" />
-          <span>Interactive Practice Audit Tool</span>
+          <span>Illustration, not a forecast</span>
         </div>
         <h3 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-          Calculate Your Uncollected Revenue Recovery
+          What the book rate would change
         </h3>
         <p className="mt-2 text-white/70 text-sm leading-relaxed">
-          See how much additional revenue your practice could collect annually by moving from typical billing performance to PrimeCore&apos;s 98.2% net collection benchmark.
+          This applies the trailing 90-day book net collection rate, {bookComposite.netCollectionRate}%, to a volume you set. It is arithmetic. It is not a projection for a practice.
         </p>
       </div>
 
@@ -92,13 +93,13 @@ export default function RevenueCalculator() {
         <div className="bg-paper dark:bg-white/[0.05] text-ink dark:text-paper p-8 rounded-md border-2 border-gold flex flex-col justify-between shadow-xl">
           <div>
             <span className="text-[11px] font-mono uppercase tracking-widest text-golddark dark:text-goldlight font-semibold block mb-1">
-              Estimated Annual Revenue Lift
+              Difference at the book rate
             </span>
             <div className="font-mono text-4xl sm:text-5xl font-bold text-ink dark:text-white tracking-tight my-2">
               +${Math.round(annualRevenueGain).toLocaleString()}
             </div>
             <p className="text-stone dark:text-stone/80 text-xs font-mono mb-6">
-              ($+{Math.round(monthlyRevenueGain).toLocaleString()} / month realized in cash flow)
+              (${Math.round(monthlyRevenueGain).toLocaleString()} / month, if the book rate applied)
             </p>
           </div>
 
@@ -110,7 +111,7 @@ export default function RevenueCalculator() {
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span>PrimeCore Projected Collections (98.2%):</span>
+              <span>At the book rate ({bookComposite.netCollectionRate}%):</span>
               <span className="font-mono font-semibold text-golddark dark:text-goldlight">
                 ${Math.round(primeCoreMonthlyCollected * 12).toLocaleString()}
               </span>
@@ -120,7 +121,7 @@ export default function RevenueCalculator() {
               href="/contact"
               className="btn-gold btn-gold-lg w-full mt-4 py-3.5 rounded-sm font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2"
             >
-              <span>Reclaim This Revenue &rarr;</span>
+              <span>Request the 90-day review &rarr;</span>
             </Link>
           </div>
         </div>

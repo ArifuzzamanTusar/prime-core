@@ -1,5 +1,8 @@
-import { getArticle, type Article } from '@/content/articles';
+import { formatPostDate, getPost, postKicker } from '@/lib/posts';
 import { resultsOgMetrics } from '@/content/results';
+import { locations, type LocationSlug } from '@/content/locations';
+import { servicePages, type ServiceSlug } from '@/content/services';
+import { specialties, type SpecialtySlug } from '@/content/specialties';
 import { siteConfig } from '@/config';
 import type { OgContent, PageOg } from '@/lib/og/types';
 
@@ -14,7 +17,7 @@ function cardAlt(eyebrow: string, headline: string, highlightedHeadline?: string
  * Homepage is intentionally absent. It uses the static banner at
  * public/PrimeCore_Revenue_Growth_Banner.png.
  */
-export const pageOg = {
+const staticPageOg = {
   services: {
     slug: 'services',
     path: '/services',
@@ -27,6 +30,45 @@ export const pageOg = {
       'From documentation review to final payment posting, every link in the revenue chain.',
     proofLine,
     alt: cardAlt('RCM Solutions', 'End-to-end revenue cycle', 'management.'),
+  },
+  specialties: {
+    slug: 'specialties',
+    path: '/specialties',
+    template: 'editorial',
+    backgroundTheme: 'cream',
+    eyebrow: 'Specialties',
+    headline: 'Specialty billing',
+    highlightedHeadline: 'from one office.',
+    description:
+      'Orthopedics, cardiology, neurology, pain management, and surgery, billed from 100 Park Avenue.',
+    proofLine,
+    alt: cardAlt('Specialties', 'Specialty billing', 'from one office.'),
+  },
+  locations: {
+    slug: 'locations',
+    path: '/locations',
+    template: 'editorial',
+    backgroundTheme: 'cream',
+    eyebrow: 'Locations',
+    headline: 'One New York office.',
+    highlightedHeadline: 'No second office.',
+    description:
+      'New York, New York City, Long Island, and Westchester, billed from 100 Park Avenue.',
+    proofLine: `${siteConfig.contact.address.formatted}`,
+    alt: cardAlt('Locations', 'One New York office.', 'No second office.'),
+  },
+  'why-primecore': {
+    slug: 'why-primecore',
+    path: '/why-primecore',
+    template: 'editorial',
+    backgroundTheme: 'cream',
+    eyebrow: 'Why PrimeCore',
+    headline: 'Why practices choose',
+    highlightedHeadline: 'PrimeCore.',
+    description:
+      'Certified coding, a Monday ledger, open denials, and month-to-month terms.',
+    proofLine,
+    alt: cardAlt('Why PrimeCore', 'Why practices choose', 'PrimeCore.'),
   },
   about: {
     slug: 'about',
@@ -102,57 +144,107 @@ export const pageOg = {
     proofLine: siteConfig.legalName,
     alt: cardAlt('Legal', 'Terms of', 'service.'),
   },
-  blog: {
-    slug: 'blog',
-    path: '/blog',
+  resources: {
+    slug: 'resources',
+    path: '/resources',
     template: 'editorial',
     backgroundTheme: 'cream',
     eyebrow: 'Resources',
-    headline: 'Notes on the',
-    highlightedHeadline: 'revenue cycle.',
+    headline: 'The revenue cycle,',
+    highlightedHeadline: 'by category.',
     description: 'Short briefings drawn from PrimeCore’s services and published results.',
     proofLine: `${siteConfig.contact.address.city} · Revenue cycle management`,
-    alt: cardAlt('Resources', 'Notes on the', 'revenue cycle.'),
+    alt: cardAlt('Resources', 'The revenue cycle,', 'by category.'),
+  },
+  faq: {
+    slug: 'faq',
+    path: '/faq',
+    template: 'editorial',
+    backgroundTheme: 'cream',
+    eyebrow: 'Questions',
+    headline: 'Questions that come',
+    highlightedHeadline: 'after the homepage.',
+    description:
+      'The work, the start of an account, the agreement, and how to read the trailing 90-day book.',
+    proofLine,
+    alt: cardAlt('Questions', 'Questions that come', 'after the homepage.'),
   },
 } as const satisfies Record<string, PageOg>;
 
-export type PageOgSlug = keyof typeof pageOg;
+function specialtyPageOg(specialty: (typeof specialties)[number]): PageOg {
+  return {
+    slug: specialty.slug,
+    path: specialty.path,
+    template: 'editorial',
+    backgroundTheme: 'cream',
+    eyebrow: specialty.og.eyebrow,
+    headline: specialty.og.headline,
+    highlightedHeadline: specialty.og.highlightedHeadline,
+    description: specialty.description,
+    proofLine,
+    alt: cardAlt(
+      specialty.og.eyebrow,
+      specialty.og.headline,
+      specialty.og.highlightedHeadline,
+    ),
+  };
+}
+
+function locationPageOg(location: (typeof locations)[number]): PageOg {
+  return {
+    slug: location.slug,
+    path: location.path,
+    template: 'editorial',
+    backgroundTheme: 'cream',
+    eyebrow: location.og.eyebrow,
+    headline: location.og.headline,
+    highlightedHeadline: location.og.highlightedHeadline,
+    description: location.description,
+    proofLine,
+    alt: cardAlt(location.og.eyebrow, location.og.headline, location.og.highlightedHeadline),
+  };
+}
+
+function servicePageOg(service: (typeof servicePages)[number]): PageOg {
+  return {
+    slug: service.slug,
+    path: service.path,
+    template: 'editorial',
+    backgroundTheme: 'cream',
+    eyebrow: service.og.eyebrow,
+    headline: service.og.headline,
+    highlightedHeadline: service.og.highlightedHeadline,
+    description: service.description,
+    proofLine,
+    alt: cardAlt(service.og.eyebrow, service.og.headline, service.og.highlightedHeadline),
+  };
+}
+
+export const pageOg: Record<string, PageOg> = {
+  ...staticPageOg,
+  ...Object.fromEntries(
+    specialties.map((specialty) => [specialty.slug, specialtyPageOg(specialty)]),
+  ),
+  ...Object.fromEntries(locations.map((location) => [location.slug, locationPageOg(location)])),
+  ...Object.fromEntries(servicePages.map((service) => [service.slug, servicePageOg(service)])),
+};
+
+export type PageOgSlug = keyof typeof staticPageOg | SpecialtySlug | LocationSlug | ServiceSlug;
 
 export function getPageOg(slug: string): PageOg | undefined {
-  if (!Object.prototype.hasOwnProperty.call(pageOg, slug)) return undefined;
-  return pageOg[slug as PageOgSlug];
-}
-
-function splitTitle(title: string, highlightedHeadline: string) {
-  const stem = highlightedHeadline.replace(/[.?!,;:]+$/g, '').trim();
-  const escaped = stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const match = title.match(new RegExp(`^(.*?)\\s*${escaped}[.?!]*$`, 'i'));
-  if (!match) return { headline: title, highlightedHeadline };
-
-  const headline = match[1].trim().replace(/[,\s]+$/g, '');
-  return {
-    headline: headline || title,
-    highlightedHeadline,
-  };
-}
-
-export function articleToOg(article: Article): OgContent {
-  const { headline, highlightedHeadline } = splitTitle(article.title, article.highlightedHeadline);
-
-  return {
-    template: 'article',
-    backgroundTheme: 'cream',
-    eyebrow: article.category,
-    headline,
-    highlightedHeadline,
-    description: article.description,
-    proofLine: article.publishedLabel,
-    alt: `${siteConfig.shortName} — ${article.category}: ${article.title}`,
-  };
+  return pageOg[slug];
 }
 
 export function getArticleOg(slug: string): OgContent | undefined {
-  const article = getArticle(slug);
-  if (!article) return undefined;
-  return articleToOg(article);
+  const post = getPost(slug);
+  if (!post) return undefined;
+  return {
+    template: 'article',
+    backgroundTheme: 'cream',
+    eyebrow: postKicker(post) || formatPostDate(post.date),
+    headline: post.title,
+    description: post.description,
+    proofLine: formatPostDate(post.date),
+    alt: `${siteConfig.shortName}: ${post.title}`,
+  };
 }

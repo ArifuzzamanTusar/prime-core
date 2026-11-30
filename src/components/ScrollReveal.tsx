@@ -15,36 +15,12 @@ interface ScrollRevealProps {
 export default function ScrollReveal({
   children,
   delay = 0,
-  direction = 'up',
-  blur = 12,
   duration = 0.65,
   className = '',
 }: ScrollRevealProps) {
-  const getOffset = () => {
-    switch (direction) {
-      case 'up':
-        return { y: 32, x: 0 };
-      case 'down':
-        return { y: -32, x: 0 };
-      case 'left':
-        return { x: 36, y: 0 };
-      case 'right':
-        return { x: -36, y: 0 };
-      case 'none':
-        return { x: 0, y: 0 };
-    }
-  };
-
-  const offset = getOffset();
-
   return (
     <motion.div
-      initial={{
-        opacity: 0,
-        x: offset.x,
-        y: offset.y,
-        filter: `blur(${blur}px)`,
-      }}
+      initial={false}
       whileInView={{
         opacity: 1,
         x: 0,

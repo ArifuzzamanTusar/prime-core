@@ -3,56 +3,66 @@ import Link from 'next/link';
 import ScrollReveal from '@/components/ScrollReveal';
 import TextAnimate from '@/components/TextAnimate';
 import { MapPin, ArrowRight } from 'lucide-react';
+import { specialties } from '@/content/specialties';
+import { JsonLdScript } from '@/components/JsonLd';
 import { siteConfig } from '@/config';
 import { withPageOg } from '@/lib/og/metadata';
+import { pageGraph } from '@/lib/schema';
 
 export const metadata: Metadata = withPageOg('about', {
-  title: 'About Us & Medical Billing Approach',
+  title: 'About the New York Office',
   description:
-    `Learn about ${siteConfig.name}, our ${siteConfig.company.headquarters} headquarters, team of AAPC certified coders, strict HIPAA compliance posture, and commitment to practice cash flow.`,
+    'PrimeCore Medical Billing was founded in New York in 2024. The only office is 100 Park Avenue, 16th Floor. Coders are AAPC certified. Terms are month to month.',
   alternates: {
     canonical: `${siteConfig.url}/about`,
   },
 });
 
 export default function AboutPage() {
+  const jsonLd = pageGraph('/about', {
+    name: 'About Us & Medical Billing Approach',
+    description:
+      'PrimeCore Medical Billing was founded in New York in 2024. The only office is 100 Park Avenue, 16th Floor. Coders are AAPC certified. Terms are month to month.',
+    type: 'AboutPage',
+  });
   const values = [
     {
-      title: 'AAPC Certified Expertise',
-      desc: 'We never outsource core coding to low-cost uncertified call centers. Every chart is reviewed by certified coding specialists.',
+      title: 'Certified coding',
+      desc: 'Core coding stays with an AAPC-certified coder assigned to the practice. It is not sent to an uncertified call center.',
     },
     {
-      title: 'Radical Transparency',
-      desc: 'We share the exact same performance metrics internally that we show our clients every Monday morning.',
+      title: 'The same ledger',
+      desc: 'The Monday report is the book the account lead uses. It is not rewritten for the meeting.',
     },
     {
-      title: 'Month-to-Month Accountability',
-      desc: 'We earn your loyalty every month through performance, never through restrictive multi-year contracts.',
+      title: 'Month to month',
+      desc: 'There is no multi-year lock-in. The practice can leave if the ledger does not justify the fee.',
     },
     {
-      title: 'New York Focused Nuance',
-      desc: 'Deep familiarity with NY Medicaid Managed Care, Workers Comp, No-Fault, and commercial payer guidelines.',
+      title: 'New York payers',
+      desc: 'Commercial plans, NY Medicaid Managed Care, Workers Compensation, and No-Fault. Each has its own form and its own filing limit.',
     },
   ];
 
   return (
     <div className="bg-paper dark:bg-ink text-ink dark:text-paper min-h-screen">
+      <JsonLdScript data={jsonLd} />
       {/* Hero Banner */}
-      <section className="bg-ink text-white py-16 lg:py-24 border-b border-white/10">
+      <section className="hero py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <ScrollReveal blur={14}>
             <div className="flex items-center gap-3 mb-4">
               <span className="rule-gold"></span>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-goldlight font-semibold">
-                Our Mission
+              <p className="font-mono text-xs uppercase tracking-[0.25em] hero-gold font-semibold">
+                The office
               </p>
             </div>
             <TextAnimate
-              text="Accountable Revenue Management for Medical Practices"
-              className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-white"
+              text="A New York billing office, not a clearinghouse"
+              className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight"
             />
-            <p className="mt-4 text-white/70 text-lg max-w-2xl leading-relaxed">
-              Founded in New York, {siteConfig.shortName} was built to replace opaque, distant billing vendors with a transparent, accountable revenue partner.
+            <p className="mt-4 hero-muted text-lg max-w-2xl leading-relaxed">
+              PrimeCore Medical Billing was founded in New York in {siteConfig.company.foundedYear}. The only office is {siteConfig.contact.address.formatted}. Coders are AAPC certified.
             </p>
           </ScrollReveal>
         </div>
@@ -64,16 +74,22 @@ export default function AboutPage() {
           <ScrollReveal blur={12}>
             <div>
               <span className="font-mono text-xs text-golddark dark:text-goldlight uppercase tracking-widest font-semibold block mb-2">
-                Why We Are Different
+                How the fee works
               </span>
               <h2 className="font-serif text-3xl font-semibold text-ink dark:text-paper mb-4">
-                We treat your practice&apos;s revenue as our own responsibility
+                How is a PrimeCore account judged?
               </h2>
               <p className="text-stone dark:text-stone/90 leading-relaxed mb-4">
-                Traditional billing companies earn a fee for clearinghouse submissions, regardless of whether claims are collected or written off. At {siteConfig.shortName}, our entire workflow is engineered around net collections realized in your bank account.
+                PrimeCore reads an account on net collection: what the payer allowed, and what was paid. A denial that is written off is not treated as finished work.
               </p>
               <p className="text-stone dark:text-stone/90 leading-relaxed">
-                Every denial is treated as an urgent task, triaged by AAPC certified coders, and aggressively appealed until full reimbursement is captured according to your contracted fee schedule.
+                Denials are triaged by the coder. An appeal goes out when the note supports the service. A write-off waits for medical director authorization.
+              </p>
+              <p className="text-stone dark:text-stone/90 leading-relaxed mt-4">
+                <Link href="/why-primecore" className="text-golddark dark:text-goldlight underline">
+                  Why practices choose PrimeCore
+                </Link>{' '}
+                sets the book figures next to the published ranges and the practice examples.
               </p>
             </div>
           </ScrollReveal>
@@ -89,7 +105,19 @@ export default function AboutPage() {
                   {siteConfig.contact.address.formatted}
                 </p>
                 <p>
-                  Specialties Served: Orthopedics, Cardiology, Neurology, Pain Management, Internal Medicine, Surgery, Dermatology
+                  Specialties Served:{' '}
+                  {specialties.map((specialty, index) => (
+                    <span key={specialty.slug}>
+                      {index > 0 ? ', ' : null}
+                      <Link
+                        href={specialty.path}
+                        className="underline hover:text-golddark dark:hover:text-goldlight"
+                      >
+                        {specialty.shortName}
+                      </Link>
+                    </span>
+                  ))}
+                  , Internal Medicine, Dermatology
                 </p>
                 <div className="pt-4 border-t hairline flex items-center gap-4 text-xs">
                   <span className="bg-gold/20 text-golddark dark:text-goldlight font-semibold px-2.5 py-1 rounded">
@@ -109,9 +137,6 @@ export default function AboutPage() {
           {values.map((v, idx) => (
             <ScrollReveal key={idx} delay={idx * 0.1} blur={10}>
               <div className="bg-cream dark:bg-white/[0.03] border hairline p-8 rounded-md h-full">
-                <div className="w-8 h-8 rounded-full bg-gold/20 text-golddark dark:text-goldlight flex items-center justify-center font-mono font-bold text-sm mb-4">
-                  0{idx + 1}
-                </div>
                 <h3 className="font-serif text-xl font-semibold text-ink dark:text-paper mb-2">{v.title}</h3>
                 <p className="text-stone dark:text-stone/90 text-sm leading-relaxed">{v.desc}</p>
               </div>
@@ -121,14 +146,14 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-ink text-white py-16 text-center">
+      <section className="band py-16 text-center">
         <ScrollReveal blur={12}>
           <div className="max-w-3xl mx-auto px-6">
             <h2 className="font-serif text-3xl font-semibold mb-4">
-              Partner with New York&apos;s Most Accountable RCM Team
+              How does a practice start with PrimeCore?
             </h2>
             <p className="text-white/70 text-base mb-8">
-              Experience what true revenue cycle transparency feels like with a free 90-day claim review.
+              Request the free 90-day claims review. A PrimeCore senior analyst sends a written report. There is no charge, and no contract is required to receive it.
             </p>
             <Link
               href="/contact"

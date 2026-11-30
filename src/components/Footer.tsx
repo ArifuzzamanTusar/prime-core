@@ -6,7 +6,7 @@ export default function Footer() {
 
   return (
     <footer id="about" className="bg-ink text-white border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-12">
         <div>
           <Link href="/" className="flex items-baseline gap-1 mb-4 group inline-block">
             <span className="font-serif text-xl font-semibold text-white group-hover:text-goldlight transition-colors">
@@ -29,6 +29,36 @@ export default function Footer() {
           <ul className="space-y-3 text-sm text-white/70">
             {siteConfig.navigation.footer.main.map((item) => (
               <li key={item.label}>
+                <Link href={item.href} className="hover:text-goldlight transition-colors">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="font-mono text-xs uppercase tracking-wide text-goldlight mb-4 font-semibold">
+            Specialties
+          </p>
+          <ul className="space-y-3 text-sm text-white/70">
+            {siteConfig.navigation.specialties.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="hover:text-goldlight transition-colors">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="font-mono text-xs uppercase tracking-wide text-goldlight mb-4 font-semibold">
+            Areas
+          </p>
+          <ul className="space-y-3 text-sm text-white/70">
+            {siteConfig.navigation.locations.map((item) => (
+              <li key={item.href}>
                 <Link href={item.href} className="hover:text-goldlight transition-colors">
                   {item.label}
                 </Link>

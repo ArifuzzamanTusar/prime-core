@@ -1,3 +1,7 @@
+import { bookComposite, resultsComparison } from '@/content/results';
+import { locations } from '@/content/locations';
+import { specialties } from '@/content/specialties';
+
 export interface NavItem {
   label: string;
   href: string;
@@ -14,9 +18,9 @@ export const siteConfig = {
   legalName: 'PrimeCore Medical Billing LLC',
   tagline: 'Revenue Cycle Management Partner',
   description:
-    'PrimeCore Medical Billing is a New York-based revenue cycle management partner delivering 95%+ clean claim rates, 28 average days in A/R, and transparent, measurable collections growth.',
+    'PrimeCore codes, submits, and collects for New York practices from one office at 100 Park Avenue. The book is 96.8% clean claims and 28 days in A/R.',
   shortDescription:
-    'A New York–based revenue cycle management partner built on certified coding, transparent reporting, and measurable collections growth. Expanding nationally.',
+    'New York medical billing from one office at 100 Park Avenue. Certified coding, a weekly ledger, and month-to-month terms. Expanding nationally.',
   url: 'https://www.primecoremb.com',
   domain: 'www.primecoremb.com',
   ogImage: '/PrimeCore_Revenue_Growth_Banner.png',
@@ -73,12 +77,12 @@ export const siteConfig = {
 
   // Key performance metrics
   metrics: {
-    cleanClaimRate: '95%+',
-    cleanClaimRatePrecise: '96.8%',
-    averageDaysInAr: '28',
-    daysInArFormatted: '28 days',
+    cleanClaimRate: resultsComparison[0].primecore,
+    cleanClaimRatePrecise: resultsComparison[0].primecore,
+    averageDaysInAr: String(bookComposite.daysInAr),
+    daysInArFormatted: `${bookComposite.daysInAr} days`,
     collectionsGrowth: '+12% to +18%',
-    denialOverturnRate: '84%',
+    denialOverturnRate: resultsComparison[3].primecore,
   },
 
   // Certifications & compliance badges
@@ -92,23 +96,42 @@ export const siteConfig = {
   navigation: {
     main: [
       { label: 'Services', href: '/services' },
-      { label: 'Why PrimeCore', href: '/#why' },
+      { label: 'Why PrimeCore', href: '/why-primecore' },
       { label: 'Results', href: '/results' },
+      { label: 'Resources', href: '/resources' },
       { label: 'About', href: '/about' },
       { label: 'Contact', href: '/contact' },
+    ] as NavItem[],
+    specialties: [
+      { label: 'All specialties', href: '/specialties' },
+      ...specialties.map((specialty) => ({
+        label: specialty.navLabel,
+        href: specialty.path,
+      })),
+    ] as NavItem[],
+    locations: [
+      { label: 'All areas', href: '/locations' },
+      ...locations.map((location) => ({
+        label: location.navLabel,
+        href: location.path,
+      })),
     ] as NavItem[],
     footer: {
       main: [
         { label: 'Our Approach & Team', href: '/about' },
         { label: 'Full Services Breakdown', href: '/services' },
+        { label: 'Why PrimeCore', href: '/why-primecore' },
         { label: 'Results & Performance Ledger', href: '/results' },
+        { label: 'Resources', href: '/resources' },
+        { label: 'Frequently Asked Questions', href: '/faq' },
         { label: 'Get a Free Revenue Analysis', href: '/contact' },
       ] as NavItem[],
       services: [
-        { label: 'Charge Entry & Coding', href: '/services#charge-entry' },
-        { label: 'Denial Management & Appeals', href: '/services#denial-management' },
-        { label: 'Reporting & Financial Analytics', href: '/services#reporting' },
-        { label: 'Patient Billing & A/R Recovery', href: '/services#patient-billing' },
+        { label: 'Charge Entry & Coding', href: '/services/charge-entry-coding' },
+        { label: 'Denial Management & Appeals', href: '/services/denial-management' },
+        { label: 'Payment Posting & Reconciliation', href: '/services/payment-posting' },
+        { label: 'Reporting & Financial Analytics', href: '/services/reporting-analytics' },
+        { label: 'Patient Billing & A/R Recovery', href: '/services/patient-billing-ar' },
       ] as NavItem[],
       legal: [
         { label: 'Privacy Policy', href: '/privacy' },
@@ -143,17 +166,27 @@ export const siteConfig = {
       {
         name: 'Claims Submission & Scrubbing',
         description:
-          'Daily claim validation achieving 96.8% first-pass clean claim acceptance.',
+          'Claims are scrubbed and submitted daily. The book first-pass clean claim rate is 96.8%.',
       },
       {
         name: 'Denial Management & Appeals',
         description:
-          'Root-cause analysis and aggressive appeal tracking on all denied claims.',
+          'Denials are triaged within 24 hours and appealed when the note supports the service.',
       },
       {
         name: 'Payment Posting & Reconciliation',
         description:
-          'Automated ERA/EOB posting and daily financial balancing.',
+          'ERA and EOB payments posted and reconciled daily so the books match what was paid.',
+      },
+      {
+        name: 'Patient Billing & A/R Recovery',
+        description:
+          'Plain-language statements, payment plans, and follow-up on balances past 60, 90, and 120 days.',
+      },
+      {
+        name: 'Reporting & Financial Analytics',
+        description:
+          'A weekly performance ledger and a monthly review with the dedicated account lead.',
       },
     ] as ServiceOffer[],
   },
